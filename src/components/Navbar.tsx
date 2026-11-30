@@ -19,36 +19,30 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/92 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 group focus:outline-none"
-            aria-label="Pasta Benne Home"
-          >
-            <Image
-              src="/images/logo-mark.png"
-              alt="Pasta Benne logo"
-              width={66}
-              height={48}
-              className="h-11 w-auto transition-transform duration-200 group-hover:scale-105"
-              priority
-            />
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="font-display text-xl font-extrabold uppercase tracking-tight text-forest">
-                Pasta Benne
-              </span>
-              <span className="text-[11px] font-medium uppercase tracking-widest text-forest/65">
-                Sint-Elisabeth · Kortrijk
-              </span>
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group focus:outline-none"
+          aria-label="Pasta Benne Home"
+        >
+          <Image
+            src="/images/logo-mark.png"
+            alt="Pasta Benne logo"
+            width={66}
+            height={48}
+            className="h-11 w-auto transition-transform duration-200 group-hover:scale-105"
+            priority
+          />
+          <span className="hidden sm:flex flex-col leading-none">
+            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-forest">
+              Pasta Benne
             </span>
-          </Link>
-
-          <div className="hidden lg:block">
-            <OpenStatusBadge />
-          </div>
-        </div>
+            <span className="text-[11px] font-medium uppercase tracking-widest text-forest/65">
+              Sint-Elisabeth · Kortrijk
+            </span>
+          </span>
+        </Link>
 
         <nav
           aria-label="Hoofdnavigatie"

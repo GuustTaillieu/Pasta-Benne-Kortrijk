@@ -65,7 +65,7 @@ function computeStatus(): OpenStatus {
     if (upcomingToday) {
       return {
         isOpen: false,
-        label: `Opent om ${upcomingToday.start}`,
+        label: `Opent vandaag om ${upcomingToday.start}`,
       };
     }
   }
@@ -74,18 +74,17 @@ function computeStatus(): OpenStatus {
     const nextIdx = (dayIndex + offset) % 7;
     const nextDay = OPENING_SCHEDULE.find((d) => d.dayIndex === nextIdx);
     if (nextDay && nextDay.slots.length > 0) {
-      const dayLabel =
-        offset === 1 ? "morgen" : nextDay.label.toLowerCase();
+      const dayLabel = offset === 1 ? "morgen" : nextDay.label.toLowerCase();
       return {
         isOpen: false,
-        label: `Gesloten · ${dayLabel} open om ${nextDay.slots[0].start}`,
+        label: `Gesloten · ${dayLabel} open vanaf ${nextDay.slots[0].start}`,
       };
     }
   }
 
   return {
     isOpen: false,
-    label: "Ma–Vr open · 11:30–13:30 & 17:30+",
+    label: "Ma tot vr open vanaf 11:30",
   };
 }
 
@@ -100,7 +99,7 @@ function getSnapshot(): string {
 }
 
 function getServerSnapshot(): string {
-  return "ssr|Ma–Vr · 11:30–13:30 & 17:30+";
+  return "ssr|Ma tot vr open vanaf 11:30";
 }
 
 export function OpenStatusBadge({

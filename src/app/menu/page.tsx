@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, CheckCircle2, Info, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, CheckCircle2, Info } from "lucide-react";
+import { DietaryIconPill, DietaryLegend } from "@/components/DietaryIcons";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { ORDER_URL } from "@/constants/seo";
 import {
@@ -54,15 +56,37 @@ export default function MenuPage() {
           </a>
         </div>
 
+        {/* Visuele proevertjes (echte foto's) + Iconen-legende */}
+        <div className="mt-8 space-y-6">
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
+              <Image
+                src="/images/pasta-boxes-overhead.jpg"
+                alt="Verschillende geopende pastaboxen van Pasta Benne met scampi, kaas en spek"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
+              <Image
+                src="/images/pasta-chicken-spread.jpg"
+                alt="Gekruide kipreepjes en verse pastabakjes bij Pasta Benne"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
         {/* Stap 1: Pastasoorten */}
         <div className="mt-12">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
               1. Kies je pasta
             </h2>
-            <span className="text-xs font-bold uppercase tracking-wider text-terracotta">
-              Ook glutenvrij &amp; volkoren
-            </span>
           </div>
 
           <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -75,11 +99,11 @@ export default function MenuPage() {
                   <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                     {base.name}
                   </h3>
-                  {base.tag && (
-                    <span className="rounded-full bg-cream-deep px-3 py-1 text-xs font-bold text-forest">
-                      {base.tag}
-                    </span>
-                  )}
+                  <div className="flex gap-1">
+                    {base.icons.map((iconKey) => (
+                      <DietaryIconPill key={iconKey} iconKey={iconKey} />
+                    ))}
+                  </div>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-forest/75">
                   {base.subtitle}
@@ -107,12 +131,11 @@ export default function MenuPage() {
                       style={{ backgroundColor: sauce.accentColor }}
                       aria-hidden="true"
                     />
-                    {sauce.badge && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-forest">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                        {sauce.badge}
-                      </span>
-                    )}
+                    <div className="flex gap-1.5">
+                      {sauce.icons.map((iconKey) => (
+                        <DietaryIconPill key={iconKey} iconKey={iconKey} />
+                      ))}
+                    </div>
                   </div>
                   <h3 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                     {sauce.name}
@@ -122,15 +145,8 @@ export default function MenuPage() {
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-forest/10 pt-4">
-                  {sauce.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-cream px-2.5 py-1 text-xs font-semibold text-forest/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="mt-4 border-t border-forest/10 pt-3 text-xs font-semibold text-forest/65">
+                  Tip: lekker met {sauce.pairingTip.toLowerCase()}
                 </div>
               </div>
             ))}
@@ -151,18 +167,12 @@ export default function MenuPage() {
               {TOPPINGS.map((topping) => (
                 <li
                   key={topping.name}
-                  className="flex items-center justify-between rounded-2xl bg-white/85 px-4 py-3 text-sm font-bold text-forest"
+                  className="flex items-center justify-between rounded-2xl bg-white/90 px-4 py-3 text-sm font-bold text-forest"
                 >
                   <span className="flex items-center gap-2">
-                    <CheckCircle2
-                      className="h-4 w-4 text-amber"
-                      aria-hidden="true"
-                    />
                     {topping.name}
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-forest/55">
-                    {topping.category}
-                  </span>
+                  <DietaryIconPill iconKey={topping.icon} />
                 </li>
               ))}
             </ul>
@@ -171,11 +181,11 @@ export default function MenuPage() {
           <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-forest p-6 text-cream sm:p-8">
             <div>
               <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-amber">
-                Salades &amp; dranken
+                Salades, desserts &amp; dranken
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-cream/80">
                 Naast pasta&apos;s kan je bij Pasta Benne ook terecht voor
-                frisse salades, koude dranken en extra&apos;s.
+                frisse salades, desserts, koude dranken en saus per liter.
               </p>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {EXTRAS.map((extra) => (
@@ -197,7 +207,7 @@ export default function MenuPage() {
                   aria-hidden="true"
                 />
                 Voor actuele prijzen, dagverse specials en allergeneninformatie
-                verwijzen we je rechtstreeks naar onze bestelpagina.
+                kan je meteen doorklikken naar onze bestelpagina.
               </p>
               <a
                 href={ORDER_URL}
@@ -211,6 +221,8 @@ export default function MenuPage() {
             </div>
           </div>
         </div>
+
+        <DietaryLegend className="mt-4" />
       </section>
     </>
   );

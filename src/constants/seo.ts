@@ -11,7 +11,7 @@ export const SITE_TITLE_DEFAULT =
 export const SITE_TITLE_TEMPLATE = "%s | Pasta Benne Kortrijk";
 
 export const SITE_DESCRIPTION =
-  "Pasta Benne is dé pastabar van Benjamin Reynaert in de Sint-Elisabethwijk in Kortrijk. Kies je spirelli, volkoren of glutenvrije pasta met huisgemaakte saus en toppings. Ter plaatse eten, afhalen of bestellen via Unipage.";
+  "Pasta Benne is de pastabar van Benjamin Reynaert in de Sint-Elisabethwijk in Kortrijk. Kies spirelli, volkoren of glutenvrije pasta met huisgemaakte saus en verse toppings. Ter plaatse eten, afhalen of laten leveren.";
 
 export const SITE_KEYWORDS = [
   "Pasta Benne",
@@ -48,6 +48,6 @@ export const BUSINESS_GEO = {
   longitude: 3.2747,
 } as const;
 
-export const OG_IMAGE_PATH = "/images/hero-pasta-box.jpg";
-export const OG_IMAGE_WIDTH = 1024;
-export const OG_IMAGE_HEIGHT = 1024;
+export const OG_IMAGE_PATH = "/images/pasta-boxes-window.jpg";
+export const OG_IMAGE_WIDTH = 1440;
+export const OG_IMAGE_HEIGHT = 1918;

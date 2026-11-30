@@ -19,11 +19,7 @@ import {
   MAPS_URL,
   ORDER_URL,
 } from "@/constants/seo";
-import {
-  BENNE_QUOTE,
-  GROUPED_HOURS,
-  PASTA_BASES,
-} from "@/data/pasta-benne";
+import { BENNE_QUOTE, GROUPED_HOURS } from "@/data/pasta-benne";
 import { buildMetadata, ROUTES } from "@/services/seo";
 
 export const metadata: Metadata = buildMetadata(ROUTES[0]);
@@ -32,11 +28,29 @@ const MARQUEE_ITEMS = [
   "Verse Spirelli",
   "Volkoren & Glutenvrij",
   "Benne's Mac & Cheese",
+  "Huisgemaakte sauzen",
   "Ter plaatse eten",
   "Snel afhalen",
-  "Sint-Elisabethwijk Kortrijk",
-  "Huisgemaakte sauzen",
-  "Levering via Unipage",
+  "Levering aan huis",
+  "Verse toppings",
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "Stap 1",
+    title: "Kies je pasta",
+    text: "Klassieke spirelli, volkoren spirelli of glutenvrije pasta.",
+  },
+  {
+    step: "Stap 2",
+    title: "Kies je saus",
+    text: "Zes huisgemaakte sauzen, van Mac & Cheese tot pittige Arrabbiata.",
+  },
+  {
+    step: "Stap 3",
+    title: "Werk af met toppings",
+    text: "Kip, spek, gehakt, scampi's, zalm, groentjes of extra gruyère.",
+  },
 ];
 
 export default function HomePage() {
@@ -59,55 +73,56 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Stap 1-2-3: Pasta kiezen */}
+      {/* Zo werkt 't + Sauzen proever */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="max-w-2xl space-y-3">
-          <p className="font-hand text-2xl font-bold text-terracotta">
-            Simpel, snel &amp; boordevol smaak
-          </p>
-          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-forest sm:text-5xl">
-            Jouw pastabox in 3 stappen
-          </h2>
-          <p className="text-base text-forest/75 sm:text-lg">
-            Geen ingewikkelde kaart — kies je basis, kies een verse saus en
-            werk af zoals jij het graag hebt.
-          </p>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="font-hand text-2xl font-bold text-terracotta">
+              Simpel, snel &amp; boordevol smaak
+            </p>
+            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-forest sm:text-5xl">
+              Jouw pastabox in 3 stappen
+            </h2>
+            <p className="text-base text-forest/75 sm:text-lg">
+              Geen ingewikkelde kaart: kies je basis, kies een verse saus en
+              werk af zoals jij het graag hebt.
+            </p>
+          </div>
+
+          <Link
+            href="/menu"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-3 text-sm font-bold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+          >
+            Volledige menukaart
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Stap 1: Pastabasis */}
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {PASTA_BASES.map((base, idx) => (
+          {HOW_IT_WORKS_STEPS.map((item) => (
             <div
-              key={base.id}
-              className="relative rounded-3xl border border-forest/10 bg-cream-deep/65 p-6"
+              key={item.step}
+              className="rounded-3xl border border-forest/10 bg-cream-deep/65 p-6"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-sm font-extrabold uppercase tracking-widest text-terracotta">
-                  Stap 1 · Optie {idx + 1}
-                </span>
-                {base.tag && (
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-forest">
-                    {base.tag}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
-                {base.name}
+              <span className="font-display text-sm font-extrabold uppercase tracking-widest text-terracotta">
+                {item.step}
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
+                {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-forest/75">
-                {base.subtitle}
+                {item.text}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Stap 2 & 3: Interactieve Sauzen + Toppings */}
-        <div className="mt-10">
+        <div className="mt-8">
           <SauceShowcase />
         </div>
       </section>
 
-      {/* Persoonlijke sectie: Benne in beeld */}
+      {/* Persoonlijke sectie: Benne lachend achter de toog */}
       <section className="bg-forest text-cream">
         <div className="checkered-strip" aria-hidden="true" />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
@@ -116,8 +131,8 @@ export default function HomePage() {
               <div className="relative mx-auto max-w-md overflow-hidden rounded-[2rem] border-2 border-amber/40 bg-forest-soft shadow-2xl">
                 <div className="relative aspect-[3/4]">
                   <Image
-                    src="/images/benne-storefront.jpg"
-                    alt="Benjamin 'Benne' Reynaert voor zijn pastabar Pasta Benne in de Burgemeester Danneelstraat in Kortrijk"
+                    src="/images/benne-counter-smile.jpg"
+                    alt="Benjamin 'Benne' Reynaert lachend achter de toog van Pasta Benne"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-top"
@@ -127,10 +142,7 @@ export default function HomePage() {
                   <p className="font-display text-xl font-bold uppercase tracking-tight text-amber">
                     Benjamin &ldquo;Benne&rdquo; Reynaert
                   </p>
-                  <p className="text-xs text-cream/70">
-                    Zaakvoerder · {BUSINESS_ADDRESS.streetAddress},{" "}
-                    {BUSINESS_ADDRESS.addressLocality}
-                  </p>
+                  <p className="text-xs text-cream/70">Zaakvoerder Pasta Benne</p>
                 </div>
               </div>
             </div>
@@ -146,8 +158,8 @@ export default function HomePage() {
                 Wie vroeger aanschoof bij <em>Benne&apos;s Broodjes</em> kent
                 het gevoel meteen: warm onthaal, stevige porties en geen
                 poespas. Sinds december 2025 staat Benne opnieuw klaar in de
-                Burgemeester Danneelstraat — nu helemaal gefocust op verse
-                pasta&apos;s, met méér tijd voor een praatje aan de toog.
+                Burgemeester Danneelstraat, nu helemaal gefocust op verse
+                pasta&apos;s met meer tijd voor een praatje aan de toog.
               </p>
 
               <blockquote className="relative rounded-3xl border border-amber/30 bg-forest-soft/80 p-6 sm:p-7">
@@ -159,7 +171,7 @@ export default function HomePage() {
                   &ldquo;{BENNE_QUOTE.dialect}&rdquo;
                 </p>
                 <footer className="mt-3 text-xs font-semibold uppercase tracking-widest text-amber">
-                  — {BENNE_QUOTE.attribution}
+                  {BENNE_QUOTE.attribution}
                 </footer>
               </blockquote>
 
@@ -189,11 +201,11 @@ export default function HomePage() {
       {/* Sfeer & Afterwork sectie */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-sm">
-            <div className="relative aspect-[16/10]">
+          <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-sm">
+            <div className="relative aspect-[16/11] w-full">
               <Image
-                src="/images/benne-night.jpg"
-                alt="Gezellig verlichte voorgevel en interieur van Pasta Benne in de Burgemeester Danneelstraat 63"
+                src="/images/pasta-boxes-window.jpg"
+                alt="Vers bereide pastaboxen van Pasta Benne bij het raam"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
@@ -208,7 +220,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-forest/75 sm:text-base">
                 Zin om snel iets mee te pikken tussen de middag of rustig een
-                kom pasta te eten &apos;s avonds? Binnen wachten een paar
+                kom pasta te eten &apos;s avonds? Binnen wachten enkele
                 gezellige zitplaatsen, warm licht en de geur van verse saus.
               </p>
             </div>
@@ -223,10 +235,9 @@ export default function HomePage() {
                 Af en toe: Afterwork
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-forest/75">
-                Naast de vaste pastadagen organiseert Pasta Benne ook speciale
-                edities in de buurt — denk aan pasta, pinsa, cocktails en een
-                gezellige vrijdagavond in Sint-Elisabeth. Volg de Facebookpagina
-                om er de volgende keer bij te zijn.
+                Naast de vaste pastadagen organiseert Pasta Benne af en toe
+                speciale edities in de buurt met pasta, pinsa en drankjes. Volg
+                de Facebookpagina voor alle nieuwtjes en acties.
               </p>
             </div>
 
@@ -327,24 +338,18 @@ export default function HomePage() {
                     >
                       <dt className="font-bold text-forest">{row.days}</dt>
                       <dd className="text-sm font-semibold text-forest/80 sm:text-right">
-                        {row.dinner ? (
-                          <span>
-                            {row.lunch} <span className="mx-1.5 text-amber">·</span>{" "}
-                            {row.dinner}
-                          </span>
-                        ) : (
-                          <span className="text-terracotta">{row.lunch}</span>
-                        )}
+                        <span className={row.closed ? "text-terracotta" : ""}>
+                          {row.hours}
+                        </span>
                       </dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-forest/10 pt-5">
+              <div className="flex flex-col gap-3 border-t border-forest/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs font-medium text-forest/70">
-                  Online bestellen kan altijd voor afhaal of levering via
-                  Unipage.
+                  Online bestellen kan altijd voor afhaal of levering.
                 </p>
                 <a
                   href={ORDER_URL}
@@ -352,7 +357,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-extrabold text-forest shadow-sm transition-colors hover:bg-amber-hover"
                 >
-                  Naar bestelpagina
+                  Online bestellen
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>

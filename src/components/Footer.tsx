@@ -37,8 +37,8 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-cream/75">
-              Dé pastabar in de {BUSINESS_ADDRESS.neighborhood} in Kortrijk.
-              Ter plaatse eten, afhalen of laten leveren — altijd vers bereid
+              De pastabar in de {BUSINESS_ADDRESS.neighborhood} in Kortrijk.
+              Ter plaatse eten, afhalen of laten leveren: altijd vers bereid
               door Benne.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -48,7 +48,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-amber px-4 py-2 text-sm font-bold text-forest transition-colors hover:bg-amber-hover"
               >
-                Bestel via Unipage
+                Bestel online
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
@@ -74,15 +74,7 @@ export function Footer() {
                   className="flex items-start justify-between gap-4 border-b border-cream/10 pb-2"
                 >
                   <dt className="font-medium text-cream/90">{row.days}</dt>
-                  <dd className="text-right text-cream/75">
-                    <span>{row.lunch}</span>
-                    {row.dinner && (
-                      <>
-                        <br />
-                        <span>{row.dinner}</span>
-                      </>
-                    )}
-                  </dd>
+                  <dd className="text-right text-cream/75">{row.hours}</dd>
                 </div>
               ))}
             </dl>

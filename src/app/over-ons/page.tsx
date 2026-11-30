@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, HeartHandshake, MapPin, Quote, Sparkles } from "lucide-react";
+import { ArrowUpRight, HeartHandshake, MapPin, Quote, Utensils } from "lucide-react";
 import { JsonLdScript } from "@/components/JsonLdScript";
-import {
-  BUSINESS_ADDRESS,
-  MAPS_URL,
-  ORDER_URL,
-} from "@/constants/seo";
+import { BUSINESS_ADDRESS, MAPS_URL, ORDER_URL } from "@/constants/seo";
 import { BENNE_QUOTE, STORY_MILESTONES } from "@/data/pasta-benne";
 import {
   buildBreadcrumbJsonLd,
@@ -45,9 +41,9 @@ export default function OverOnsPage() {
             </p>
             <p className="text-base leading-relaxed text-forest/80 sm:text-lg">
               Op 1 december 2025 gingen de deuren aan de{" "}
-              <strong>{BUSINESS_ADDRESS.streetAddress}</strong> opnieuw open —
-              dit keer als <strong>Pasta Benne</strong>. Een efficiënter
-              concept met één doel: elke dag topkwaliteit pasta serveren én weer
+              <strong>{BUSINESS_ADDRESS.streetAddress}</strong> opnieuw open,
+              dit keer als <strong>Pasta Benne</strong>. Een overzichtelijk
+              concept met een helder doel: elke dag verse pasta serveren én weer
               tijd hebben voor een echt klapke met de klanten.
             </p>
 
@@ -70,33 +66,31 @@ export default function OverOnsPage() {
             </div>
           </div>
 
+          {/* Uitgelijnde 2-koloms fotocollage zonder witruimte onder de foto */}
           <div className="lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-md sm:translate-y-4">
-                <div className="relative aspect-[3/4]">
+            <div className="grid gap-4 sm:grid-cols-2 sm:items-stretch">
+              <div className="relative min-h-[380px] overflow-hidden rounded-3xl border border-forest/10 shadow-md">
+                <Image
+                  src="/images/benne-storefront.jpg"
+                  alt="Benne voor de gevel van Pasta Benne in de Sint-Elisabethwijk"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 25vw"
+                  className="object-cover object-top"
+                />
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-forest/10 shadow-md">
                   <Image
-                    src="/images/benne-storefront.jpg"
-                    alt="Benne voor de gevel van Pasta Benne"
+                    src="/images/pasta-boxes-window.jpg"
+                    alt="Pasta Benne dozen aan het raam"
                     fill
-                    priority
                     sizes="(max-width: 1024px) 100vw, 25vw"
-                    className="object-cover object-top"
+                    className="object-cover"
                   />
                 </div>
-              </div>
-              <div className="flex flex-col justify-between gap-4">
-                <div className="overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-md">
-                  <div className="relative aspect-[4/3]">
-                    <Image
-                      src="/images/benne-night.jpg"
-                      alt="Pasta Benne bij avond in Kortrijk"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-                <div className="rounded-3xl bg-forest p-5 text-cream">
+                <div className="flex-1 flex flex-col justify-center rounded-3xl bg-forest p-6 text-cream">
                   <HeartHandshake
                     className="h-6 w-6 text-amber"
                     aria-hidden="true"
@@ -105,7 +99,7 @@ export default function OverOnsPage() {
                     Kleinschalig &amp; persoonlijk
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-cream/75">
-                    Binnen is het knus en gezellig — schuif aan voor een snelle
+                    Binnen is het knus en gezellig: schuif aan voor een snelle
                     lunch of haal je box warm af voor thuis.
                   </p>
                 </div>
@@ -157,7 +151,7 @@ export default function OverOnsPage() {
               &ldquo;{BENNE_QUOTE.dialect}&rdquo;
             </p>
             <p className="text-xs font-semibold uppercase tracking-widest text-amber">
-              — {BENNE_QUOTE.attribution}
+              {BENNE_QUOTE.attribution}
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-col gap-3">
@@ -168,7 +162,7 @@ export default function OverOnsPage() {
               className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-5 py-3.5 text-sm font-bold text-cream transition-colors hover:border-amber hover:text-amber"
             >
               <MapPin className="h-4 w-4 text-amber" aria-hidden="true" />
-              Route naar nr. 63
+              Route naar Pasta Benne
             </a>
             <a
               href={ORDER_URL}
@@ -176,9 +170,8 @@ export default function OverOnsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 text-sm font-extrabold text-forest transition-colors hover:bg-amber-hover"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Bestel via Unipage
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <Utensils className="h-4 w-4" aria-hidden="true" />
+              Bestel online
             </a>
           </div>
         </div>

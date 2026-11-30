@@ -44,7 +44,7 @@ export const ROUTES: RouteDescriptor[] = [
     path: "/over-ons",
     title: "Over Benne",
     description:
-      "Maak kennis met Benjamin 'Benne' Reynaert achter Pasta Benne in de Sint-Elisabethwijk in Kortrijk — van Benne's Broodjes naar verse pasta met een babbel.",
+      "Maak kennis met Benjamin 'Benne' Reynaert achter Pasta Benne in de Sint-Elisabethwijk in Kortrijk. Van Benne's Broodjes naar verse pasta met een babbel.",
     indexable: true,
   },
 ];
@@ -75,7 +75,7 @@ export const baseMetadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
-        alt: "Pasta Benne — Vers bereide pastabox met romige mac & cheese",
+        alt: "Pasta Benne in Kortrijk: vers bereide pastaboxen",
       },
     ],
   },

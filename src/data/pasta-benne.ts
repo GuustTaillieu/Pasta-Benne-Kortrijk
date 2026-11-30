@@ -15,46 +15,31 @@ export const OPENING_SCHEDULE: DaySchedule[] = [
     dayIndex: 1,
     label: "Maandag",
     shortLabel: "Ma",
-    slots: [
-      { start: "11:30", end: "13:30" },
-      { start: "17:30", end: "21:00" },
-    ],
+    slots: [{ start: "11:30", end: "21:00" }],
   },
   {
     dayIndex: 2,
     label: "Dinsdag",
     shortLabel: "Di",
-    slots: [
-      { start: "11:30", end: "13:30" },
-      { start: "17:30", end: "21:00" },
-    ],
+    slots: [{ start: "11:30", end: "21:00" }],
   },
   {
     dayIndex: 3,
     label: "Woensdag",
     shortLabel: "Wo",
-    slots: [
-      { start: "11:30", end: "13:30" },
-      { start: "17:30", end: "21:00" },
-    ],
+    slots: [{ start: "11:30", end: "21:00" }],
   },
   {
     dayIndex: 4,
     label: "Donderdag",
     shortLabel: "Do",
-    slots: [
-      { start: "11:30", end: "13:30" },
-      { start: "17:30", end: "21:30" },
-    ],
+    slots: [{ start: "11:30", end: "21:30" }],
   },
   {
     dayIndex: 5,
     label: "Vrijdag",
     shortLabel: "Vr",
-    slots: [
-      { start: "11:30", end: "13:30" },
-      { start: "17:30", end: "21:30" },
-    ],
+    slots: [{ start: "11:30", end: "21:30" }],
   },
   {
     dayIndex: 6,
@@ -72,27 +57,35 @@ export const OPENING_SCHEDULE: DaySchedule[] = [
 
 export const GROUPED_HOURS = [
   {
-    days: "Maandag – Woensdag",
-    lunch: "11:30 – 13:30",
-    dinner: "17:30 – 21:00",
+    days: "Maandag tot woensdag",
+    hours: "11:30 tot 21:00",
+    closed: false,
   },
   {
-    days: "Donderdag & Vrijdag",
-    lunch: "11:30 – 13:30",
-    dinner: "17:30 – 21:30",
+    days: "Donderdag & vrijdag",
+    hours: "11:30 tot 21:30",
+    closed: false,
   },
   {
-    days: "Zaterdag & Zondag",
-    lunch: "Gesloten",
-    dinner: null,
+    days: "Zaterdag & zondag",
+    hours: "Gesloten",
+    closed: true,
   },
 ] as const;
+
+export type DietaryIconKey =
+  | "meat"
+  | "fish"
+  | "veggie"
+  | "spicy"
+  | "glutenfree"
+  | "favorite";
 
 export interface PastaOption {
   id: string;
   name: string;
   subtitle: string;
-  tag?: string;
+  icons: DietaryIconKey[];
 }
 
 export interface SauceOption {
@@ -100,33 +93,34 @@ export interface SauceOption {
   name: string;
   description: string;
   accentColor: string;
-  badge?: string;
-  tags: string[];
+  icons: DietaryIconKey[];
+  dietaryNote: string;
+  pairingTip: string;
 }
 
 export interface ToppingOption {
   name: string;
-  category: "Vlees" | "Vis" | "Veggie & Extra";
+  icon: "meat" | "fish" | "veggie";
 }
 
 export const PASTA_BASES: PastaOption[] = [
   {
     id: "spirelli",
     name: "Klassieke Spirelli",
-    subtitle: "Al dente gedraaide spirelli die elke saus perfect vasthoudt.",
-    tag: "Meest gekozen",
+    subtitle: "Al dente gedraaide spirelli die elke saus goed vasthoudt.",
+    icons: ["favorite"],
   },
   {
     id: "volkoren",
     name: "Volkoren Spirelli",
-    subtitle: "Extra vezels en volle smaak, even smeuïg met elke saus.",
-    tag: "Vezelrijk",
+    subtitle: "Extra vezels en een volle beet, past bij elke saus.",
+    icons: ["veggie"],
   },
   {
     id: "glutenvrij",
     name: "Glutenvrije Pasta",
-    subtitle: "Speciaal apart bereid zodat iedereen mee kan genieten.",
-    tag: "Glutenvrij",
+    subtitle: "Apart bereid zodat ook wie glutenvrij eet mee kan genieten.",
+    icons: ["glutenfree"],
   },
 ];
 
@@ -135,10 +129,11 @@ export const SAUCES: SauceOption[] = [
     id: "mac-and-cheese",
     name: "Benne's Mac & Cheese",
     description:
-      "Dé huisspecialiteit van Benne: rijke kaassaus met krokante spekjes en een geheime kruidenmix.",
+      "De huisspecialiteit van Benne: romige kaassaus met krokante spekjes en kruiden.",
     accentColor: "#F2941D",
-    badge: "Benne's Favoriet",
-    tags: ["Huisgemaakt", "Signature"],
+    icons: ["favorite", "meat"],
+    dietaryNote: "Met spek en kaas",
+    pairingTip: "Extra gruyère of extra spekblokjes",
   },
   {
     id: "bolognese",
@@ -146,15 +141,19 @@ export const SAUCES: SauceOption[] = [
     description:
       "Traag gegaarde, rijk gevulde tomatensaus met mals gehakt en Italiaanse kruiden.",
     accentColor: "#D9462B",
-    tags: ["Klassieker", "Huisgemaakt"],
+    icons: ["meat"],
+    dietaryNote: "Met runds- en varkensgehakt",
+    pairingTip: "Vers geraspte gruyère",
   },
   {
     id: "champignonroom",
     name: "Champignonroomsaus",
     description:
-      "Zachte, volle roomsaus met verse champignons — comfort food op z'n best.",
+      "Zachte, volle roomsaus met verse champignons voor pure comfort.",
     accentColor: "#B68D5E",
-    tags: ["Veggie", "Romig"],
+    icons: ["veggie"],
+    dietaryNote: "Vegetarisch",
+    pairingTip: "Kipreepjes of gegrilde groentjes",
   },
   {
     id: "arrabbiata",
@@ -162,15 +161,19 @@ export const SAUCES: SauceOption[] = [
     description:
       "Pittige tomatensaus met look en chili voor wie houdt van een stevige kick.",
     accentColor: "#C8321F",
-    tags: ["Veggie", "Pikant"],
+    icons: ["veggie", "spicy"],
+    dietaryNote: "Vegetarisch en pikant",
+    pairingTip: "Scampi's of kipreepjes",
   },
   {
     id: "curry",
     name: "Currysaus",
     description:
-      "Zacht gekruide, romige currysaus — topcombinatie met kip of scampi.",
+      "Zacht gekruide, romige currysaus met een warme toets.",
     accentColor: "#E5A01A",
-    tags: ["Huisgemaakt"],
+    icons: ["veggie"],
+    dietaryNote: "Vegetarisch",
+    pairingTip: "Kipreepjes of scampi's",
   },
   {
     id: "kaassaus",
@@ -178,37 +181,39 @@ export const SAUCES: SauceOption[] = [
     description:
       "Pure, smeuïge kaassaus afgewerkt met vers geraspte gruyère.",
     accentColor: "#E8B638",
-    tags: ["Veggie", "Kindvriendelijk"],
+    icons: ["veggie"],
+    dietaryNote: "Vegetarisch en kindvriendelijk",
+    pairingTip: "Spekblokjes of ham",
   },
 ];
 
 export const TOPPINGS: ToppingOption[] = [
-  { name: "Kipreepjes", category: "Vlees" },
-  { name: "Krokante spekblokjes", category: "Vlees" },
-  { name: "Gekruid gehakt", category: "Vlees" },
-  { name: "Scampi's", category: "Vis" },
-  { name: "Verse zalm", category: "Vis" },
-  { name: "Gegrilde groentjes", category: "Veggie & Extra" },
-  { name: "Extra gruyèrekaas", category: "Veggie & Extra" },
+  { name: "Kipreepjes", icon: "meat" },
+  { name: "Krokante spekblokjes", icon: "meat" },
+  { name: "Gekruid gehakt", icon: "meat" },
+  { name: "Scampi's", icon: "fish" },
+  { name: "Verse zalm", icon: "fish" },
+  { name: "Gegrilde groentjes", icon: "veggie" },
+  { name: "Extra gruyèrekaas", icon: "veggie" },
 ];
 
 export const EXTRAS = [
-  "Verse salades",
-  "Frisdranken & koude dranken",
-  "Extra kaas of topping naar keuze",
+  "Verse salades (Caesar, Italiaans, Zalm-Garnaal)",
+  "Frisdranken, bieren & wijnen",
+  "Huisgemaakte desserts & saus per liter",
 ];
 
-// West-Vlaamse quote placeholder — vervang dit makkelijk zodra Benne zijn eigen zin doorgeeft!
+// West-Vlaamse quote: pas gerust aan zodra Benne zijn eigen zin doorgeeft.
 export const BENNE_QUOTE = {
   dialect:
     "Geen chichi, gewoon nen goeien bak pasta mee veel saus en e klapke an den toog.",
-  attribution: "Benne — Sint-Elisabethwijk, Kortrijk",
+  attribution: "~ Benne",
 };
 
 export const STORY_MILESTONES = [
   {
     period: "De beginjaren",
-    title: "Benne's Broodjes in de Sint-Elisabethwijk",
+    title: "Benne's Broodjes in Sint-Elisabeth",
     text: "Jarenlang stond heel Kortrijk aan te schuiven aan de Burgemeester Danneelstraat voor de rijkelijk belegde broodjes van Benne.",
   },
   {
@@ -219,6 +224,6 @@ export const STORY_MILESTONES = [
   {
     period: "1 december 2025",
     title: "Heropening als Pasta Benne",
-    text: "Met een vernieuwd, warm interieur en een helder menu heropende Benne zijn zaak als pastabar — minder drukte achter de schermen, meer tijd voor de mensen voor de toog.",
+    text: "Met een vernieuwd, warm interieur en een helder menu heropende Benne zijn zaak als pastabar: minder drukte achter de schermen, meer tijd voor de mensen voor de toog.",
   },
 ];
