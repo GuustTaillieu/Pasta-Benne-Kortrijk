@@ -3,15 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import {
   BUSINESS_ADDRESS,
-  BUSINESS_PHONE,
-  BUSINESS_PHONE_E164,
   FACEBOOK_URL,
   MAPS_URL,
   ORDER_URL,
 } from "@/constants/seo";
-import { GROUPED_HOURS } from "@/data/pasta-benne";
+import { getSyncedBusinessInfo } from "@/services/unipage-sync";
 
-export function Footer() {
+export async function Footer() {
+  const info = await getSyncedBusinessInfo();
+
   return (
     <footer className="bg-forest text-cream">
       <div className="checkered-strip" aria-hidden="true" />
@@ -37,7 +37,7 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-cream/75">
-              De pastabar in de {BUSINESS_ADDRESS.neighborhood} in Kortrijk.
+              De pastabar in de {BUSINESS_ADDRESS.neighborhood} in {info.city}.
               Ter plaatse eten, afhalen of laten leveren: altijd vers bereid
               door Benne.
             </p>
@@ -68,7 +68,7 @@ export function Footer() {
               Openingsuren
             </h2>
             <dl className="space-y-2.5 text-sm">
-              {GROUPED_HOURS.map((row) => (
+              {info.groupedHours.map((row) => (
                 <div
                   key={row.days}
                   className="flex items-start justify-between gap-4 border-b border-cream/10 pb-2"
@@ -105,23 +105,22 @@ export function Footer() {
                     aria-hidden="true"
                   />
                   <span>
-                    {BUSINESS_ADDRESS.streetAddress}
+                    {info.streetAddress}
                     <br />
-                    {BUSINESS_ADDRESS.postalCode}{" "}
-                    {BUSINESS_ADDRESS.addressLocality}
+                    {info.postalCode} {info.city}
                   </span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${BUSINESS_PHONE_E164}`}
+                  href={`tel:${info.phoneE164}`}
                   className="flex items-center gap-2.5 hover:text-amber transition-colors"
                 >
                   <Phone
                     className="h-4 w-4 shrink-0 text-amber"
                     aria-hidden="true"
                   />
-                  <span>{BUSINESS_PHONE}</span>
+                  <span>{info.phone}</span>
                 </a>
               </li>
             </ul>
@@ -143,7 +142,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/55 sm:flex-row sm:items-center">
           <p>© 2026 Pasta Benne Kortrijk.</p>
           <p>
-            Burgemeester Danneelstraat 63, bus 1 · Sint-Elisabethwijk, Kortrijk
+            {info.streetAddress} · {BUSINESS_ADDRESS.neighborhood}, {info.city}
           </p>
         </div>
       </div>

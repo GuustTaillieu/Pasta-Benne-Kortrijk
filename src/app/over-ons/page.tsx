@@ -36,15 +36,15 @@ export default function OverOnsPage() {
               In de {BUSINESS_ADDRESS.neighborhood} in Kortrijk kent bijna
               iedereen Benjamin &ldquo;Benne&rdquo; Reynaert nog van{" "}
               <em>Benne&apos;s Broodjes</em>. De zaak draaide op volle toeren,
-              maar na jaren van vroege ochtenden en eindeloze shiften koos Benne
-              bewust voor een frisse start.
+              maar na jaren van vroege ochtenden en lange werkdagen koos Benne
+              bewust voor een nieuwe start.
             </p>
             <p className="text-base leading-relaxed text-forest/80 sm:text-lg">
               Op 1 december 2025 gingen de deuren aan de{" "}
               <strong>{BUSINESS_ADDRESS.streetAddress}</strong> opnieuw open,
               dit keer als <strong>Pasta Benne</strong>. Een overzichtelijk
-              concept met een helder doel: elke dag verse pasta serveren én weer
-              tijd hebben voor een echt klapke met de klanten.
+              concept met een helder doel: elke dag verse pasta serveren én
+              opnieuw tijd hebben voor een fijn praatje met de klanten.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -90,7 +90,7 @@ export default function OverOnsPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex-1 flex flex-col justify-center rounded-3xl bg-forest p-6 text-cream">
+                <div className="flex flex-1 flex-col justify-center rounded-3xl bg-forest p-6 text-cream">
                   <HeartHandshake
                     className="h-6 w-6 text-amber"
                     aria-hidden="true"
@@ -114,7 +114,7 @@ export default function OverOnsPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-xl">
             <p className="font-hand text-2xl font-bold text-terracotta">
-              Het parcours
+              Ons verhaal
             </p>
             <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-forest">
               Hoe het allemaal begon
@@ -172,6 +172,7 @@ export default function OverOnsPage() {
             >
               <Utensils className="h-4 w-4" aria-hidden="true" />
               Bestel online
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>

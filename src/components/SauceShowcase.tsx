@@ -10,19 +10,10 @@ function RecommendationDetails({ item }: { item: RecommendationOption }) {
   return (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            {item.icons.length === 0 && (
-              <span
-                className="h-5 w-5 rounded-full border border-forest/15"
-                style={{ backgroundColor: item.accentColor }}
-                aria-hidden="true"
-              />
-            )}
-            <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest sm:text-3xl">
-              {item.title}
-            </h3>
-          </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest sm:text-3xl">
+            {item.title}
+          </h3>
           {item.icons.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {item.icons.map((iconKey) => (
@@ -32,13 +23,7 @@ function RecommendationDetails({ item }: { item: RecommendationOption }) {
           )}
         </div>
 
-        <div className="mt-4 grid gap-2.5 rounded-2xl bg-cream p-4 sm:grid-cols-3">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-forest/55">
-              Pasta
-            </p>
-            <p className="mt-0.5 text-sm font-bold text-forest">{item.pasta}</p>
-          </div>
+        <div className="mt-4 grid gap-2.5 rounded-2xl bg-cream p-4 sm:grid-cols-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-forest/55">
               Saus
@@ -47,7 +32,7 @@ function RecommendationDetails({ item }: { item: RecommendationOption }) {
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-forest/55">
-              Toppings
+              Aanbevolen toppings
             </p>
             <p className="mt-0.5 text-sm font-bold text-forest">
               {item.toppings}
@@ -82,7 +67,7 @@ export function SauceShowcase() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-      {/* Lijst met aanraders (op mobiel klapt de detailkaart direct onder het item open) */}
+      {/* Lijst met aanraders: labels consistent onder de titel + mobiel accordion */}
       <div className="lg:col-span-6 grid gap-3 sm:grid-cols-2 lg:auto-rows-fr">
         {RECOMMENDATIONS.map((item) => {
           const active = item.id === selected.id;
@@ -92,39 +77,28 @@ export function SauceShowcase() {
                 type="button"
                 onClick={() => setSelectedId(item.id)}
                 aria-expanded={active}
-                className={`flex flex-1 flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
-                  active
+                className={`flex flex-1 flex-col justify-between rounded-2xl border p-4 text-left transition-all cursor-pointer ${active
                     ? "border-amber bg-amber/12 text-forest shadow-sm ring-1 ring-amber/40"
                     : "border-forest/12 bg-white/85 text-forest hover:border-amber/60 hover:bg-white"
-                }`}
+                  }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {item.icons.length === 0 && (
-                      <span
-                        className="h-3 w-3 shrink-0 rounded-full"
-                        style={{ backgroundColor: item.accentColor }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="font-display text-xl font-bold uppercase leading-tight tracking-tight">
-                      {item.title}
-                    </span>
-                  </div>
+                  <span className="font-display text-xl font-bold uppercase leading-tight tracking-tight">
+                    {item.title}
+                  </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-forest/55 transition-transform lg:hidden ${
-                      active ? "rotate-180 text-forest" : ""
-                    }`}
+                    className={`mt-0.5 h-4 w-4 shrink-0 text-forest/55 transition-transform lg:hidden ${active ? "rotate-180 text-forest" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-3 flex flex-col items-start gap-2">
                   <span className="text-xs font-medium text-forest/70">
                     {item.shortNote}
                   </span>
                   {item.icons.length > 0 && (
-                    <div className="flex gap-1">
+                    <div className="flex flex-wrap gap-1">
                       {item.icons.map((iconKey) => (
                         <DietaryIconPill key={iconKey} iconKey={iconKey} />
                       ))}

@@ -70,24 +70,6 @@ export const OPENING_SCHEDULE: DaySchedule[] = [
   },
 ];
 
-export const GROUPED_HOURS = [
-  {
-    days: "Maandag tot woensdag",
-    lunch: "11:30 - 13:30",
-    dinner: "17:30 - 21:00",
-  },
-  {
-    days: "Donderdag & vrijdag",
-    lunch: "11:30 - 13:30",
-    dinner: "17:30 - 21:30",
-  },
-  {
-    days: "Zaterdag & zondag",
-    lunch: "Gesloten",
-    dinner: null,
-  },
-] as const;
-
 export type DietaryIconKey =
   | "meat"
   | "fish"
@@ -103,10 +85,15 @@ export interface PastaOption {
 }
 
 export interface SauceOption {
-  id: string;
+  id:
+    | "mac-and-cheese"
+    | "bolognese"
+    | "champignonroom"
+    | "arrabbiata"
+    | "curry"
+    | "kaassaus";
   name: string;
   description: string;
-  accentColor: string;
   icons: DietaryIconKey[];
 }
 
@@ -115,16 +102,13 @@ export interface RecommendationOption {
   title: string;
   shortNote: string;
   description: string;
-  pasta: string;
   sauce: string;
   toppings: string;
-  accentColor: string;
   icons: DietaryIconKey[];
 }
 
 export interface ToppingOption {
   name: string;
-  category: string;
   icon: "meat" | "fish" | "veggie";
 }
 
@@ -132,17 +116,17 @@ export const PASTA_BASES: PastaOption[] = [
   {
     id: "spirelli",
     name: "Klassieke Spirelli",
-    subtitle: "Al dente gedraaide spirelli die elke saus goed vasthoudt.",
+    subtitle: "Beetgare spirelli die elke saus moeiteloos vasthoudt.",
   },
   {
     id: "volkoren",
     name: "Volkoren Spirelli",
-    subtitle: "Extra vezels en een volle beet, past bij elke saus.",
+    subtitle: "Extra vezels en een volle smaak, heerlijk bij elke saus.",
   },
   {
     id: "glutenvrij",
     name: "Glutenvrije Pasta",
-    subtitle: "Apart bereid zodat ook wie glutenvrij eet mee kan genieten.",
+    subtitle: "Apart bereid zodat ook wie glutenvrij eet zorgeloos kan meegenieten.",
   },
 ];
 
@@ -152,46 +136,40 @@ export const SAUCES: SauceOption[] = [
     name: "Benne's Mac & Cheese",
     description:
       "De huisspecialiteit van Benne: smeuïge kaassaus met zijn eigen kruidenmix.",
-    accentColor: "#F2941D",
-    icons: ["favorite"],
+    icons: ["favorite", "veggie"],
   },
   {
     id: "bolognese",
     name: "Bolognese",
     description:
-      "Klassieke, traag gegaarde tomatensaus met Italiaanse kruiden.",
-    accentColor: "#D9462B",
-    icons: [],
+      "Traag gegaarde, rijk gekruide tomatensaus met Italiaanse kruiden.",
+    icons: ["veggie"],
   },
   {
     id: "champignonroom",
     name: "Champignonroomsaus",
     description:
       "Zachte, volle roomsaus met verse champignons voor pure comfort.",
-    accentColor: "#B68D5E",
-    icons: [],
+    icons: ["veggie"],
   },
   {
     id: "arrabbiata",
     name: "Arrabbiata",
     description:
       "Pittige tomatensaus met look en chili voor wie houdt van een stevige kick.",
-    accentColor: "#C8321F",
-    icons: ["spicy"],
+    icons: ["spicy", "veggie"],
   },
   {
     id: "curry",
     name: "Currysaus",
     description: "Zacht gekruide, romige currysaus met een warme toets.",
-    accentColor: "#E5A01A",
-    icons: [],
+    icons: ["veggie"],
   },
   {
     id: "kaassaus",
     name: "Klassieke Kaassaus",
     description: "Pure, smeuïge kaassaus die bij bijna elke topping past.",
-    accentColor: "#E8B638",
-    icons: [],
+    icons: ["veggie"],
   },
 ];
 
@@ -202,10 +180,8 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     shortNote: "Met spekblokjes & gruyère",
     description:
       "De vaste publiekslieveling van de zaak. De romige Mac & Cheese saus gecombineerd met krokante spekblokjes en extra gruyèrekaas is comfort food op z'n best.",
-    pasta: "Klassieke Spirelli",
     sauce: "Benne's Mac & Cheese",
-    toppings: "Spekblokjes + extra gruyère",
-    accentColor: "#F2941D",
+    toppings: "Spekblokjes & extra gruyère",
     icons: ["favorite", "meat"],
   },
   {
@@ -214,10 +190,8 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     shortNote: "Met scampi's",
     description:
       "Houd je van pit? De look en chili van de Arrabbiata saus tillen malse scampi's meteen naar een hoger niveau.",
-    pasta: "Klassieke Spirelli",
     sauce: "Arrabbiata",
     toppings: "Scampi's",
-    accentColor: "#C8321F",
     icons: ["spicy", "fish"],
   },
   {
@@ -226,10 +200,8 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     shortNote: "Met gekruide kipreepjes",
     description:
       "Een echte klassieker in West-Vlaamse pastabars: zachte currysaus met sappige kipreepjes en een laagje kaas.",
-    pasta: "Klassieke Spirelli",
     sauce: "Currysaus",
-    toppings: "Kipreepjes + gruyère",
-    accentColor: "#E5A01A",
+    toppings: "Kipreepjes & gruyère",
     icons: ["meat"],
   },
   {
@@ -238,10 +210,8 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     shortNote: "Met gehakt & kaas",
     description:
       "De tijdloze topper voor jong en oud. Extra lekker wanneer je hem afwerkt met gekruid gehakt en vers geraspte gruyère.",
-    pasta: "Klassieke of Volkoren Spirelli",
     sauce: "Bolognese",
-    toppings: "Gekruid gehakt + gruyère",
-    accentColor: "#D9462B",
+    toppings: "Gekruid gehakt & gruyère",
     icons: ["meat"],
   },
   {
@@ -250,10 +220,8 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     shortNote: "Met kipreepjes",
     description:
       "Zacht, vol en hartig: onze champignonroomsaus met gebakken kipreepjes is ideaal als stevige lunch of avondmaal.",
-    pasta: "Klassieke Spirelli",
     sauce: "Champignonroomsaus",
     toppings: "Kipreepjes",
-    accentColor: "#B68D5E",
     icons: ["meat"],
   },
   {
@@ -261,23 +229,21 @@ export const RECOMMENDATIONS: RecommendationOption[] = [
     title: "Veggie Kaas & Groentjes",
     shortNote: "Met gegrilde groentjes",
     description:
-      "Liever zonder vlees of vis? Kies voor smeuïge kaassaus op volkoren of glutenvrije pasta, afgewerkt met gegrilde groentjes.",
-    pasta: "Volkoren of Glutenvrij",
+      "Liever zonder vlees of vis? Kies voor smeuïge kaassaus afgewerkt met gegrilde groentjes en vers geraspte gruyère.",
     sauce: "Klassieke Kaassaus",
-    toppings: "Gegrilde groentjes + gruyère",
-    accentColor: "#E8B638",
+    toppings: "Gegrilde groentjes & gruyère",
     icons: ["veggie"],
   },
 ];
 
 export const TOPPINGS: ToppingOption[] = [
-  { name: "Kipreepjes", category: "Vlees", icon: "meat" },
-  { name: "Krokante spekblokjes", category: "Vlees", icon: "meat" },
-  { name: "Gekruid gehakt", category: "Vlees", icon: "meat" },
-  { name: "Scampi's", category: "Vis", icon: "fish" },
-  { name: "Verse zalm", category: "Vis", icon: "fish" },
-  { name: "Gegrilde groentjes", category: "Veggie", icon: "veggie" },
-  { name: "Extra gruyèrekaas", category: "Kaas", icon: "veggie" },
+  { name: "Kipreepjes", icon: "meat" },
+  { name: "Krokante spekblokjes", icon: "meat" },
+  { name: "Gekruid gehakt", icon: "meat" },
+  { name: "Scampi's", icon: "fish" },
+  { name: "Verse zalm", icon: "fish" },
+  { name: "Gegrilde groentjes", icon: "veggie" },
+  { name: "Extra gruyèrekaas", icon: "veggie" },
 ];
 
 export const EXTRAS = [
@@ -302,11 +268,11 @@ export const STORY_MILESTONES = [
   {
     period: "Mei 2024",
     title: "Even gas terugnemen",
-    text: "Na jaren van vroege uren en lange dagen koos Benjamin bewust voor een pauze om na te denken over een concept dat beter klopte.",
+    text: "Na jaren van vroege uren en lange dagen koos Benjamin bewust voor een pauze om na te denken over een concept dat beter bij hem paste.",
   },
   {
     period: "1 december 2025",
     title: "Heropening als Pasta Benne",
-    text: "Met een vernieuwd, warm interieur en een helder menu heropende Benne zijn zaak als pastabar: minder drukte achter de schermen, meer tijd voor de mensen voor de toog.",
+    text: "Met een vernieuwd, warm interieur en een overzichtelijk menu heropende Benne zijn zaak als pastabar: minder drukte achter de schermen, meer tijd voor de mensen aan de toog.",
   },
 ];

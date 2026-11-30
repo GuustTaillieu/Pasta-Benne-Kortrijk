@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IconSpiral, IconWheat, IconWheatOff } from "@tabler/icons-react";
+import { IconWheatOff } from "@tabler/icons-react";
 import { ArrowUpRight } from "lucide-react";
 import { DietaryIconPill, DietaryLegend } from "@/components/DietaryIcons";
 import { JsonLdScript } from "@/components/JsonLdScript";
+import { SpirelliSvg } from "@/components/SpirelliSvg";
 import { ORDER_URL } from "@/constants/seo";
 import {
   EXTRAS,
@@ -11,6 +12,7 @@ import {
   SAUCES,
   TOPPINGS,
   type PastaOption,
+  type SauceOption,
 } from "@/data/pasta-benne";
 import {
   buildBreadcrumbJsonLd,
@@ -23,27 +25,69 @@ export const metadata: Metadata = buildMetadata(ROUTES[1]);
 function PastaCardWatermark({ id }: { id: PastaOption["id"] }) {
   if (id === "spirelli") {
     return (
-      <IconSpiral
-        className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.06]"
-        stroke={1.4}
-        aria-hidden="true"
-      />
+      <SpirelliSvg className="pointer-events-none absolute -bottom-2 -right-3 h-16 w-36 -rotate-12 text-amber/35" />
     );
   }
   if (id === "volkoren") {
     return (
-      <IconWheat
-        className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-amber/[0.18]"
-        stroke={1.4}
-        aria-hidden="true"
-      />
+      <SpirelliSvg className="pointer-events-none absolute -bottom-2 -right-3 h-16 w-36 -rotate-12 text-[#7A4B2A]/28" />
     );
   }
   return (
     <IconWheatOff
-      className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.06]"
+      className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.08]"
       stroke={1.4}
       aria-hidden="true"
+    />
+  );
+}
+
+const SAUCE_SKETCH: Record<
+  SauceOption["id"],
+  { src: string; width: number; height: number }
+> = {
+  "mac-and-cheese": {
+    src: "/images/sketches/cheese-wedge.png",
+    width: 302,
+    height: 290,
+  },
+  bolognese: {
+    src: "/images/sketches/tomato-slice.png",
+    width: 299,
+    height: 296,
+  },
+  champignonroom: {
+    src: "/images/sketches/mushroom-slice.png",
+    width: 329,
+    height: 284,
+  },
+  arrabbiata: {
+    src: "/images/sketches/chili-slice.png",
+    width: 304,
+    height: 294,
+  },
+  curry: {
+    src: "/images/sketches/curry-spices.png",
+    width: 313,
+    height: 335,
+  },
+  kaassaus: {
+    src: "/images/sketches/cheese-wedge.png",
+    width: 302,
+    height: 290,
+  },
+};
+
+function SauceCardWatermark({ id }: { id: SauceOption["id"] }) {
+  const sketch = SAUCE_SKETCH[id];
+  return (
+    <Image
+      src={sketch.src}
+      alt=""
+      width={sketch.width}
+      height={sketch.height}
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-3 -right-2 h-24 w-24 object-contain opacity-[0.15] select-none"
     />
   );
 }
@@ -70,8 +114,8 @@ export default function MenuPage() {
             </h1>
             <p className="text-base leading-relaxed text-forest/75 sm:text-lg">
               Bij Pasta Benne stel je zelf je pastabox samen in 3 eenvoudige
-              stappen. Altijd rijkelijk gevuld en afgewerkt met vers geraspte
-              kaas of jouw favoriete toppings.
+              stappen. Altijd rijkelijk gevuld en optioneel afgewerkt met verse
+              toppings.
             </p>
           </div>
 
@@ -124,7 +168,7 @@ export default function MenuPage() {
                 <h3 className="relative font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                   {base.name}
                 </h3>
-                <p className="relative mt-2 pr-8 text-sm leading-relaxed text-forest/75">
+                <p className="relative mt-2 pr-12 text-sm leading-relaxed text-forest/75">
                   {base.subtitle}
                 </p>
               </div>
@@ -141,33 +185,23 @@ export default function MenuPage() {
             {SAUCES.map((sauce) => (
               <div
                 key={sauce.id}
-                className="flex flex-col justify-between rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
+                className="relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
               >
-                <div>
+                <SauceCardWatermark id={sauce.id} />
+                <div className="relative">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      {sauce.icons.length === 0 && (
-                        <span
-                          className="h-3.5 w-3.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: sauce.accentColor }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
-                        {sauce.name}
-                      </h3>
-                    </div>
+                    <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
+                      {sauce.name}
+                    </h3>
 
-                    {sauce.icons.length > 0 && (
-                      <div className="flex shrink-0 gap-1.5">
-                        {sauce.icons.map((iconKey) => (
-                          <DietaryIconPill key={iconKey} iconKey={iconKey} />
-                        ))}
-                      </div>
-                    )}
+                    <div className="flex shrink-0 gap-1.5">
+                      {sauce.icons.map((iconKey) => (
+                        <DietaryIconPill key={iconKey} iconKey={iconKey} />
+                      ))}
+                    </div>
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-forest/75">
+                  <p className="mt-2.5 pr-16 text-sm leading-relaxed text-forest/75">
                     {sauce.description}
                   </p>
                 </div>
@@ -179,12 +213,17 @@ export default function MenuPage() {
         {/* Stap 3: Toppings & Extra's */}
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7 rounded-3xl border border-forest/12 bg-cream-deep/75 p-6 sm:p-8">
-            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
-              3. Toppings &amp; afwerking
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
+                3. Toppings &amp; afwerking
+              </h2>
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest/70">
+                Optioneel
+              </span>
+            </div>
             <p className="mt-1 text-sm text-forest/75">
               Maak jouw kom pasta extra rijkelijk met vlees, vis of veggie
-              toppings.
+              toppings naar keuze.
             </p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {TOPPINGS.map((topping) => (
@@ -192,14 +231,9 @@ export default function MenuPage() {
                   key={topping.name}
                   className="flex items-center justify-between gap-3 rounded-2xl border border-forest/8 bg-white/95 px-4 py-3.5 shadow-[0_2px_8px_-4px_rgba(30,43,37,0.08)]"
                 >
-                  <div>
-                    <p className="text-sm font-bold text-forest">
-                      {topping.name}
-                    </p>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-forest/50">
-                      {topping.category}
-                    </p>
-                  </div>
+                  <span className="text-sm font-bold text-forest">
+                    {topping.name}
+                  </span>
                   <DietaryIconPill iconKey={topping.icon} />
                 </li>
               ))}

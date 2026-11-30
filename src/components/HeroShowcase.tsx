@@ -1,71 +1,72 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  IconBowl,
-  IconCheese,
-  IconLeaf,
-  IconPepper,
-  IconToolsKitchen2,
-  IconWheat,
-} from "@tabler/icons-react";
 import { ArrowUpRight, Utensils } from "lucide-react";
 import { ORDER_URL } from "@/constants/seo";
+import type { DaySchedule } from "@/data/pasta-benne";
 import { OpenStatusBadge } from "./OpenStatusBadge";
+import { SpirelliSvg } from "./SpirelliSvg";
 
 /**
- * HeroShowcase (Versie 1: strakke hero met zwevende, gebrande pastabox).
- * Opgebouwd zodat Versie 2 (interactieve 3D/scroll-animatie) hier later
- * rechtstreeks kan invallen.
+ * HeroShowcase (Versie 1: ruime hero met zwevende pastabox en inkt-illustraties).
+ * Op desktop hangt het Italiaanse Open-bordje aan het logo in de navigatie.
  */
-export function HeroShowcase() {
+export function HeroShowcase({ schedule }: { schedule?: DaySchedule[] }) {
   return (
-    <section className="relative overflow-hidden bg-cream pt-8 pb-16 sm:pt-14 sm:pb-24">
-      {/* Subtiele vector-accenten (Tabler MIT) in de achtergrond */}
+    <section className="relative overflow-hidden bg-cream pt-10 pb-16 sm:pt-14 sm:pb-20 lg:flex lg:min-h-[calc(80vh-4.75rem)] lg:items-center lg:py-20">
+      {/* Subtiele handgetekende inkt-illustraties in de achtergrond */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden text-forest/[0.055]"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
-        <IconToolsKitchen2
-          className="absolute -left-6 top-10 h-32 w-32 -rotate-12"
-          stroke={1.2}
+        <Image
+          src="/images/sketches/tomato-slice.png"
+          alt=""
+          width={299}
+          height={296}
+          className="absolute -left-10 bottom-8 h-32 w-32 -rotate-12 opacity-[0.075] sm:h-40 sm:w-40"
         />
-        <IconLeaf
-          className="hidden lg:block absolute left-[44%] top-8 h-20 w-20 rotate-12 text-amber/20"
-          stroke={1.3}
+        <Image
+          src="/images/sketches/basil-garlic.png"
+          alt=""
+          width={301}
+          height={272}
+          className="hidden lg:block absolute left-[43%] top-10 h-28 w-28 rotate-12 opacity-[0.08]"
         />
-        <IconCheese
-          className="hidden lg:block absolute right-8 top-12 h-28 w-28 rotate-12"
-          stroke={1.2}
+        <Image
+          src="/images/sketches/mushroom-slice.png"
+          alt=""
+          width={329}
+          height={284}
+          className="hidden md:block absolute right-8 top-12 h-32 w-36 rotate-12 opacity-[0.075]"
         />
-        <IconPepper
-          className="hidden md:block absolute right-14 bottom-12 h-24 w-24 -rotate-12 text-terracotta/15"
-          stroke={1.2}
+        <Image
+          src="/images/sketches/chili-slice.png"
+          alt=""
+          width={304}
+          height={294}
+          className="hidden md:block absolute right-12 bottom-10 h-28 w-28 -rotate-12 opacity-[0.08]"
         />
-        <IconWheat
-          className="hidden lg:block absolute left-10 bottom-8 h-24 w-24 rotate-12"
-          stroke={1.2}
-        />
-        <IconBowl
-          className="hidden md:block absolute left-[48%] bottom-6 h-20 w-20 -rotate-6"
-          stroke={1.2}
-        />
+        <SpirelliSvg className="hidden lg:block absolute left-[45%] bottom-10 h-14 w-32 -rotate-6 text-forest/[0.06]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Linkerkolom: Typografie & CTA */}
           <div className="lg:col-span-6 space-y-6">
-            <div>
-              <OpenStatusBadge />
+            {/* Compacte pill enkel op mobiel/tablet; desktop heeft het hangend bordje aan het logo */}
+            <div className="lg:hidden">
+              <OpenStatusBadge variant="pill" schedule={schedule} />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <p className="font-hand text-2xl font-bold text-terracotta sm:text-3xl">
                 Pastabar van Benne · Kortrijk
               </p>
-              <h1 className="font-display text-[2.75rem] font-extrabold uppercase leading-[0.94] tracking-tight text-forest sm:text-6xl lg:text-[4.1rem]">
+              <h1 className="font-display text-[2.75rem] font-extrabold uppercase leading-[0.94] tracking-tight text-forest sm:text-6xl lg:text-[4.3rem]">
                 <span className="block">Verse pasta,</span>
-                <span className="block text-terracotta">recht uit de doos.</span>
+                <span className="block text-terracotta">
+                  recht uit de doos.
+                </span>
               </h1>
             </div>
 
@@ -97,14 +98,14 @@ export function HeroShowcase() {
           {/* Rechterkolom: Vrijstaande pastabox met Pasta Benne logo */}
           <div className="relative lg:col-span-6">
             <div className="relative mx-auto flex max-w-md flex-col items-center lg:max-w-lg">
-              <div className="relative z-10 w-full max-w-[440px] transition-transform duration-300 hover:-translate-y-1.5">
+              <div className="relative z-10 w-full max-w-[460px] transition-transform duration-300 hover:-translate-y-1.5">
                 <Image
                   src="/images/hero-pasta-box-branded.png"
                   alt="Open gebroken-witte Pasta Benne pastabox gevuld met spirelli, romige Mac & Cheese saus en krokant spek"
                   width={849}
                   height={768}
                   priority
-                  sizes="(max-width: 1024px) 92vw, 440px"
+                  sizes="(max-width: 1024px) 92vw, 460px"
                   className="h-auto w-full drop-shadow-[0_24px_26px_rgba(30,43,37,0.22)]"
                 />
               </div>

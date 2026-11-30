@@ -9,7 +9,18 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/constants/seo";
+import type { SyncedBusinessInfo } from "@/services/unipage-sync";
 import type { BreadcrumbItem, JsonLd } from "@/types/seo";
+
+const DAY_NAMES: Record<number, string> = {
+  0: "Sunday",
+  1: "Monday",
+  2: "Tuesday",
+  3: "Wednesday",
+  4: "Thursday",
+  5: "Friday",
+  6: "Saturday",
+};
 
 export function canonicalUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
@@ -31,7 +42,43 @@ export function buildWebSiteJsonLd(): JsonLd {
   };
 }
 
-export function buildRestaurantJsonLd(): JsonLd {
+export function buildRestaurantJsonLd(info?: SyncedBusinessInfo): JsonLd {
+  const openingHoursSpecification = info
+    ? info.schedule.flatMap((day) =>
+        day.slots.map((slot) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: DAY_NAMES[day.dayIndex],
+          opens: slot.start,
+          closes: slot.end,
+        })),
+      )
+    : [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
+          opens: "11:30",
+          closes: "13:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
+          opens: "17:30",
+          closes: "21:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Thursday", "Friday"],
+          opens: "11:30",
+          closes: "13:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Thursday", "Friday"],
+          opens: "17:30",
+          closes: "21:30",
+        },
+      ];
+
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -45,7 +92,7 @@ export function buildRestaurantJsonLd(): JsonLd {
       canonicalUrl("/images/pasta-boxes-overhead.jpg"),
     ],
     logo: canonicalUrl("/images/logo-mark.png"),
-    telephone: BUSINESS_PHONE_E164,
+    telephone: info?.phoneE164 ?? BUSINESS_PHONE_E164,
     priceRange: "€",
     servesCuisine: ["Pasta", "Belgische pastabar", "Comfort food"],
     acceptsReservations: "False",
@@ -57,9 +104,9 @@ export function buildRestaurantJsonLd(): JsonLd {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS_ADDRESS.streetAddress,
-      addressLocality: BUSINESS_ADDRESS.addressLocality,
-      postalCode: BUSINESS_ADDRESS.postalCode,
+      streetAddress: info?.streetAddress ?? BUSINESS_ADDRESS.streetAddress,
+      addressLocality: info?.city ?? BUSINESS_ADDRESS.addressLocality,
+      postalCode: info?.postalCode ?? BUSINESS_ADDRESS.postalCode,
       addressRegion: BUSINESS_ADDRESS.addressRegion,
       addressCountry: BUSINESS_ADDRESS.addressCountry,
     },
@@ -68,32 +115,7 @@ export function buildRestaurantJsonLd(): JsonLd {
       latitude: BUSINESS_GEO.latitude,
       longitude: BUSINESS_GEO.longitude,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
-        opens: "11:30",
-        closes: "13:30",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday"],
-        opens: "17:30",
-        closes: "21:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Thursday", "Friday"],
-        opens: "11:30",
-        closes: "13:30",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Thursday", "Friday"],
-        opens: "17:30",
-        closes: "21:30",
-      },
-    ],
+    openingHoursSpecification,
     potentialAction: {
       "@type": "OrderAction",
       target: {

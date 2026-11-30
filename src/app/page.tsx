@@ -13,14 +13,13 @@ import { HeroShowcase } from "@/components/HeroShowcase";
 import { SauceShowcase } from "@/components/SauceShowcase";
 import {
   BUSINESS_ADDRESS,
-  BUSINESS_PHONE,
-  BUSINESS_PHONE_E164,
   FACEBOOK_URL,
   MAPS_URL,
   ORDER_URL,
 } from "@/constants/seo";
-import { BENNE_QUOTE, GROUPED_HOURS } from "@/data/pasta-benne";
+import { BENNE_QUOTE } from "@/data/pasta-benne";
 import { buildMetadata, ROUTES } from "@/services/seo";
+import { getSyncedBusinessInfo } from "@/services/unipage-sync";
 
 export const metadata: Metadata = buildMetadata(ROUTES[0]);
 
@@ -35,30 +34,38 @@ const MARQUEE_ITEMS = [
   "Verse toppings",
 ];
 
+// Genoeg herhalingen in elk spoor zodat zelfs op brede desktopschermen geen gat ontstaat.
+const MARQUEE_TRACK_ITEMS = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+
 const HOW_IT_WORKS_STEPS = [
   {
     step: "Stap 1",
+    optional: false,
     title: "Kies je pasta",
     text: "Klassieke spirelli, volkoren spirelli of glutenvrije pasta.",
   },
   {
     step: "Stap 2",
+    optional: false,
     title: "Kies je saus",
     text: "Zes huisgemaakte sauzen, van Mac & Cheese tot pittige Arrabbiata.",
   },
   {
     step: "Stap 3",
+    optional: true,
     title: "Werk af met toppings",
-    text: "Kip, spek, gehakt, scampi's, zalm, groentjes of extra gruyère.",
+    text: "Niet verplicht, wel heel lekker: voeg kip, spek, gehakt, scampi's, zalm, groentjes of extra gruyère toe.",
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const info = await getSyncedBusinessInfo();
+
   return (
     <>
-      <HeroShowcase />
+      <HeroShowcase schedule={info.schedule} />
 
-      {/* Naadloos doorlopende band tussen hero en aanraders */}
+      {/* Naadloos doorlopende band zonder gaten op brede schermen */}
       <div className="overflow-hidden border-y border-forest bg-forest py-3.5 text-cream">
         <div className="animate-marquee flex w-max">
           {[0, 1].map((track) => (
@@ -67,9 +74,9 @@ export default function HomePage() {
               aria-hidden={track === 1}
               className="flex shrink-0 items-center gap-8 pr-8 whitespace-nowrap"
             >
-              {MARQUEE_ITEMS.map((item) => (
+              {MARQUEE_TRACK_ITEMS.map((item, idx) => (
                 <span
-                  key={`${track}-${item}`}
+                  key={`${track}-${idx}-${item}`}
                   className="flex items-center gap-8 font-display text-lg font-bold uppercase tracking-wider"
                 >
                   <span>{item}</span>
@@ -96,7 +103,8 @@ export default function HomePage() {
             </h2>
             <p className="text-base text-forest/75 sm:text-lg">
               Onze sauzen worden puur geserveerd en jij kiest zelf je pasta en
-              toppings. Inspiratie nodig? Bekijk Benne&apos;s aanraders hieronder.
+              eventuele toppings. Inspiratie nodig? Bekijk Benne&apos;s aanraders
+              hieronder.
             </p>
           </div>
 
@@ -113,11 +121,22 @@ export default function HomePage() {
           {HOW_IT_WORKS_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-3xl border border-forest/10 bg-cream-deep/65 p-6"
+              className={`rounded-3xl border p-6 ${
+                item.optional
+                  ? "border-dashed border-forest/25 bg-cream-deep/45"
+                  : "border-forest/10 bg-cream-deep/65"
+              }`}
             >
-              <span className="font-display text-sm font-extrabold uppercase tracking-widest text-terracotta">
-                {item.step}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-sm font-extrabold uppercase tracking-widest text-terracotta">
+                  {item.step}
+                </span>
+                {item.optional && (
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-forest/70">
+                    Optioneel
+                  </span>
+                )}
+              </div>
               <h3 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                 {item.title}
               </h3>
@@ -129,14 +148,9 @@ export default function HomePage() {
         </div>
 
         <div className="mt-12 space-y-4">
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest sm:text-3xl">
-              Aanraders van Benne
-            </h3>
-            <span className="hidden text-xs font-semibold uppercase tracking-wider text-forest/55 sm:inline">
-              Klik op een combo voor de details
-            </span>
-          </div>
+          <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest sm:text-3xl">
+            Aanraders van Benne
+          </h3>
           <SauceShowcase />
         </div>
       </section>
@@ -171,14 +185,14 @@ export default function HomePage() {
                 Een bekend gezicht in Sint-Elisabeth
               </p>
               <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight sm:text-5xl">
-                Goed eten begint bij een goeie babbel.
+                Goed eten begint bij een fijn praatje.
               </h2>
               <p className="text-base leading-relaxed text-cream/80 sm:text-lg">
-                Wie vroeger aanschoof bij <em>Benne&apos;s Broodjes</em> kent
-                het gevoel meteen: warm onthaal, stevige porties en geen
+                Wie vroeger aanschoof bij <em>Benne&apos;s Broodjes</em> herkent
+                het gevoel meteen: een warm onthaal, stevige porties en geen
                 poespas. Sinds december 2025 staat Benne opnieuw klaar in de
                 Burgemeester Danneelstraat, nu helemaal gefocust op verse
-                pasta&apos;s met meer tijd voor een praatje aan de toog.
+                pasta&apos;s met meer tijd voor de mensen aan de toog.
               </p>
 
               <blockquote className="relative rounded-3xl border border-amber/30 bg-forest-soft/80 p-6 sm:p-7">
@@ -238,8 +252,8 @@ export default function HomePage() {
                 Spring binnen op nr. 63
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-forest/75 sm:text-base">
-                Zin om snel iets mee te pikken tussen de middag of rustig een
-                kom pasta te eten &apos;s avonds? Binnen wachten enkele
+                Zin om snel iets op te pikken tijdens de middagpauze of &apos;s
+                avonds rustig een kom pasta te eten? Binnen wachten enkele
                 gezellige zitplaatsen, warm licht en de geur van verse saus.
               </p>
             </div>
@@ -283,20 +297,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Praktische info & Openingsuren */}
+      {/* Praktische info & Openingsuren (gesynchroniseerd) */}
       <section className="border-t border-forest/10 bg-cream-deep/55 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 rounded-[2rem] border border-forest/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-5">
               <p className="font-hand text-2xl font-bold text-terracotta">
-                Tot seffens!
+                Tot binnenkort!
               </p>
               <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-forest">
                 Openingsuren &amp; adres
               </h2>
               <p className="text-sm leading-relaxed text-forest/75 sm:text-base">
                 Je vindt Pasta Benne in de{" "}
-                <strong>{BUSINESS_ADDRESS.neighborhood}</strong> in Kortrijk,
+                <strong>{BUSINESS_ADDRESS.neighborhood}</strong> in {info.city},
                 vlak naast het tankstation in de Burgemeester Danneelstraat.
               </p>
 
@@ -312,18 +326,15 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-bold text-forest">
-                      {BUSINESS_ADDRESS.streetAddress}
-                    </p>
+                    <p className="font-bold text-forest">{info.streetAddress}</p>
                     <p className="text-forest/75">
-                      {BUSINESS_ADDRESS.postalCode}{" "}
-                      {BUSINESS_ADDRESS.addressLocality} · Open in Google Maps →
+                      {info.postalCode} {info.city} · Open in Google Maps →
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href={`tel:${BUSINESS_PHONE_E164}`}
+                  href={`tel:${info.phoneE164}`}
                   className="flex items-center gap-3 rounded-2xl border border-forest/10 bg-cream/60 p-3.5 transition-colors hover:border-amber"
                 >
                   <Phone
@@ -331,7 +342,7 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-bold text-forest">{BUSINESS_PHONE}</p>
+                    <p className="font-bold text-forest">{info.phone}</p>
                     <p className="text-forest/75">
                       Bel gerust bij vragen of voor grote bestellingen
                     </p>
@@ -350,7 +361,7 @@ export default function HomePage() {
                 </div>
 
                 <dl className="mt-5 divide-y divide-forest/10">
-                  {GROUPED_HOURS.map((row) => (
+                  {info.groupedHours.map((row) => (
                     <div
                       key={row.days}
                       className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-center"
@@ -363,7 +374,11 @@ export default function HomePage() {
                             {row.dinner}
                           </span>
                         ) : (
-                          <span className="text-terracotta">{row.lunch}</span>
+                          <span
+                            className={row.closed ? "text-terracotta" : ""}
+                          >
+                            {row.lunch}
+                          </span>
                         )}
                       </dd>
                     </div>

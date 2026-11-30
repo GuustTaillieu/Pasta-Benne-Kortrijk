@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ORDER_URL } from "@/constants/seo";
+import type { DaySchedule } from "@/data/pasta-benne";
 import { OpenStatusBadge } from "./OpenStatusBadge";
 
 const NAV_LINKS = [
@@ -14,35 +15,59 @@ const NAV_LINKS = [
   { href: "/over-ons", label: "Over Benne" },
 ];
 
-export function Navbar() {
+export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/92 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 group focus:outline-none"
-          aria-label="Pasta Benne Home"
-        >
-          <Image
-            src="/images/logo-mark.png"
-            alt="Pasta Benne logo"
-            width={66}
-            height={48}
-            className="h-11 w-auto transition-transform duration-200 group-hover:scale-105"
-            priority
-          />
-          <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display text-xl font-extrabold uppercase tracking-tight text-forest">
-              Pasta Benne
+        {/* Logo + hangend Italiaans bordje op desktop */}
+        <div className="relative flex items-center">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group focus:outline-none"
+            aria-label="Pasta Benne Home"
+          >
+            <Image
+              src="/images/logo-mark.png"
+              alt="Pasta Benne logo"
+              width={66}
+              height={48}
+              className="h-11 w-auto transition-transform duration-200 group-hover:scale-105"
+              priority
+            />
+            <span className="hidden sm:flex flex-col leading-none">
+              <span className="font-display text-xl font-extrabold uppercase tracking-tight text-forest">
+                Pasta Benne
+              </span>
+              <span className="text-[11px] font-medium uppercase tracking-widest text-forest/65">
+                Sint-Elisabeth · Kortrijk
+              </span>
             </span>
-            <span className="text-[11px] font-medium uppercase tracking-widest text-forest/65">
-              Sint-Elisabeth · Kortrijk
-            </span>
-          </span>
-        </Link>
+          </Link>
+
+          {/* Hangt op desktop rechtstreeks aan het logo; schuift weg bij scrollen */}
+          <div
+            className={`pointer-events-none absolute left-1 top-full z-40 hidden -mt-1 origin-top transition-all duration-300 lg:block ${
+              scrolled
+                ? "-translate-y-2 scale-95 opacity-0"
+                : "translate-y-0 scale-100 opacity-100"
+            }`}
+          >
+            <div className="pointer-events-auto">
+              <OpenStatusBadge variant="sign" schedule={schedule} />
+            </div>
+          </div>
+        </div>
 
         <nav
           aria-label="Hoofdnavigatie"
@@ -92,7 +117,7 @@ export function Navbar() {
       {open && (
         <div className="border-t border-forest/10 bg-cream px-4 py-4 md:hidden">
           <div className="mb-3">
-            <OpenStatusBadge />
+            <OpenStatusBadge variant="pill" schedule={schedule} />
           </div>
           <nav
             aria-label="Mobiele navigatie"
