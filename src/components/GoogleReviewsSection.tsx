@@ -4,32 +4,16 @@ import { useState } from "react";
 import { IconStar, IconStarFilled } from "@tabler/icons-react";
 import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import { GOOGLE_REVIEW_URL, MAPS_URL } from "@/constants/seo";
+import type { SyncedGoogleReviews } from "@/services/google-reviews";
 
-const GOOGLE_HIGHLIGHTS = [
-  {
-    quote:
-      "Royale bekers pasta met lekkere saus tot helemaal onderaan. Altijd vriendelijk ontvangen door Benne!",
-    tag: "Royale porties & saus",
-  },
-  {
-    quote:
-      "De Mac & Cheese en gekruide kip zijn top, en alles wordt snel en warm meegegeven.",
-    tag: "Vers & snel klaar",
-  },
-  {
-    quote:
-      "Een gezellige buurtzaak in Sint-Elisabeth waar je altijd buiten wandelt met een glimlach.",
-    tag: "Persoonlijke service",
-  },
-];
-
-export function GoogleReviewsSection() {
+export function GoogleReviewsSection({ data }: { data: SyncedGoogleReviews }) {
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [reviewText, setReviewText] = useState("");
   const [copied, setCopied] = useState(false);
 
   const activeStars = hoverRating || rating;
+  const formattedRating = data.rating.toFixed(1).replace(".", ",");
 
   async function handleSubmitToGoogle(e: React.FormEvent) {
     e.preventDefault();
@@ -43,13 +27,14 @@ export function GoogleReviewsSection() {
         // Klembord niet beschikbaar; opent alsnog Google Maps
       }
     }
+    setReviewText("");
     window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
   }
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-        {/* Linkerkolom: Google Maps score & wat klanten waarderen */}
+        {/* Linkerkolom: Google Maps score & reviews */}
         <div className="lg:col-span-7 flex flex-col justify-between rounded-[2rem] border border-forest/12 bg-white p-6 shadow-sm sm:p-8">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -64,12 +49,12 @@ export function GoogleReviewsSection() {
 
               <div className="flex items-center gap-3 rounded-2xl border border-forest/10 bg-cream px-4 py-2.5">
                 <span className="font-display text-3xl font-extrabold leading-none text-forest">
-                  4,9
+                  {formattedRating}
                 </span>
                 <div>
                   <div
                     className="flex text-amber"
-                    aria-label="4,9 op 5 sterren"
+                    aria-label={`${formattedRating} op 5 sterren`}
                   >
                     {[1, 2, 3, 4, 5].map((n) => (
                       <IconStarFilled
@@ -80,24 +65,29 @@ export function GoogleReviewsSection() {
                     ))}
                   </div>
                   <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-forest/65">
-                    200+ Google reviews
+                    {data.reviewCountLabel}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {GOOGLE_HIGHLIGHTS.map((item) => (
+              {data.reviews.map((item, idx) => (
                 <div
-                  key={item.tag}
-                  className="flex flex-col justify-between rounded-2xl bg-cream/75 p-4"
+                  key={`${item.author}-${idx}`}
+                  className="flex flex-col justify-between rounded-2xl bg-cream/75 p-4 transition-colors duration-200 hover:bg-cream"
                 >
-                  <p className="text-xs leading-relaxed text-forest/80">
-                    &ldquo;{item.quote}&rdquo;
+                  <p className="line-clamp-5 text-xs leading-relaxed text-forest/80">
+                    &ldquo;{item.text}&rdquo;
                   </p>
-                  <p className="mt-3 text-[11px] font-extrabold uppercase tracking-wider text-terracotta">
-                    {item.tag}
-                  </p>
+                  <div className="mt-3">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-terracotta">
+                      {item.author}
+                    </p>
+                    <p className="text-[10px] font-semibold text-forest/55">
+                      {item.relativeTime}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -108,7 +98,7 @@ export function GoogleReviewsSection() {
               Alle reviews zijn rechtstreeks terug te vinden op Google Maps.
             </p>
             <a
-              href={MAPS_URL}
+              href={data.mapsUrl || MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-forest transition-colors hover:text-terracotta"
@@ -159,16 +149,16 @@ export function GoogleReviewsSection() {
                       aria-label={`${star} op 5 sterren`}
                       aria-checked={rating === star}
                       role="radio"
-                      className="rounded-lg p-1 transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-amber"
+                      className="rounded-lg p-1 transition-transform duration-150 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-amber"
                     >
                       {filled ? (
                         <IconStarFilled
-                          className="h-7 w-7 text-amber"
+                          className="h-7 w-7 text-amber transition-colors duration-150"
                           aria-hidden="true"
                         />
                       ) : (
                         <IconStar
-                          className="h-7 w-7 text-cream/35"
+                          className="h-7 w-7 text-cream/35 transition-colors duration-150"
                           aria-hidden="true"
                         />
                       )}
@@ -188,7 +178,7 @@ export function GoogleReviewsSection() {
                 value={reviewText}
                 onChange={(e) => setReviewText(e.target.value)}
                 placeholder="Bv. Super lekkere Mac & Cheese en heel vriendelijke bediening!"
-                className="w-full resize-none rounded-2xl border border-cream/15 bg-forest-soft px-4 py-3 text-sm text-cream placeholder:text-cream/45 focus:border-amber focus:outline-none"
+                className="w-full resize-none rounded-2xl border border-cream/15 bg-forest-soft px-4 py-3 text-sm text-cream placeholder:text-cream/45 transition-colors focus:border-amber focus:outline-none"
               />
             </div>
           </div>
@@ -202,7 +192,7 @@ export function GoogleReviewsSection() {
             )}
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-extrabold text-forest transition-colors hover:bg-amber-hover"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-extrabold text-forest transition-colors duration-200 hover:bg-amber-hover"
             >
               Plaats op Google Maps
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

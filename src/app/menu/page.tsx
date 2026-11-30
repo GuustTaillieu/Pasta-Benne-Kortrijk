@@ -121,7 +121,7 @@ export default function MenuPage() {
         ])}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 pt-32 sm:px-6 sm:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-forest/12 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
@@ -197,9 +197,14 @@ export default function MenuPage() {
 
         {/* Stap 2: Sauzen */}
         <div className="mt-14">
-          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
-            2. Kies je huisgemaakte saus
-          </h2>
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
+              2. Kies je huisgemaakte saus
+            </h2>
+            <p className="font-hand text-xl font-bold text-terracotta">
+              Al onze sauzen worden puur en vegetarisch bereid
+            </p>
+          </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SAUCES.map((sauce) => (
               <div
@@ -208,16 +213,20 @@ export default function MenuPage() {
               >
                 <SauceCardWatermark id={sauce.id} />
                 <div className="relative">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col gap-1">
                     <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                       {sauce.name}
                     </h3>
-
-                    <div className="flex shrink-0 gap-1.5">
-                      {sauce.icons.map((iconKey) => (
-                        <DietaryIconPill key={iconKey} iconKey={iconKey} />
-                      ))}
-                    </div>
+                    {sauce.id === "mac-and-cheese" && (
+                      <span className="font-hand text-lg font-bold leading-none text-terracotta">
+                        Favoriet van Benne
+                      </span>
+                    )}
+                    {sauce.id === "arrabbiata" && (
+                      <span className="font-hand text-lg font-bold leading-none text-terracotta">
+                        Extra pit
+                      </span>
+                    )}
                   </div>
 
                   <p className="mt-2.5 pr-16 text-sm leading-relaxed text-forest/75">
@@ -300,7 +309,7 @@ export default function MenuPage() {
         </div>
 
         <DietaryLegend
-          keys={["favorite", "spicy", "meat", "fish", "veggie"]}
+          keys={["meat", "fish", "veggie"]}
           className="mt-6"
         />
       </section>

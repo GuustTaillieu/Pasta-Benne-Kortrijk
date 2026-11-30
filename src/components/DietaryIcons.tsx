@@ -20,37 +20,37 @@ const ICON_META: Record<
 > = {
   favorite: {
     label: "Favoriet van Benne",
-    bgClass: "bg-amber/25",
+    bgClass: "border border-forest/15 bg-amber/20",
     textClass: "text-forest",
     Icon: IconStar,
   },
   meat: {
     label: "Vlees",
-    bgClass: "bg-terracotta/12",
-    textClass: "text-terracotta",
+    bgClass: "border border-forest/15 bg-cream",
+    textClass: "text-forest",
     Icon: IconMeat,
   },
   fish: {
     label: "Vis & schaaldieren",
-    bgClass: "bg-sky-100",
-    textClass: "text-sky-800",
+    bgClass: "border border-forest/15 bg-cream",
+    textClass: "text-forest",
     Icon: IconFish,
   },
   veggie: {
     label: "Vegetarisch",
-    bgClass: "bg-emerald-100",
-    textClass: "text-emerald-800",
+    bgClass: "border border-forest/15 bg-cream",
+    textClass: "text-forest",
     Icon: IconLeaf,
   },
   spicy: {
     label: "Pikant",
-    bgClass: "bg-orange-100",
-    textClass: "text-orange-700",
+    bgClass: "border border-terracotta/25 bg-terracotta/10",
+    textClass: "text-terracotta",
     Icon: IconFlame,
   },
   glutenfree: {
     label: "Glutenvrij",
-    bgClass: "bg-amber/20",
+    bgClass: "border border-forest/15 bg-cream",
     textClass: "text-forest",
     Icon: IconWheatOff,
   },
@@ -71,19 +71,28 @@ export function DietaryIconPill({
       aria-label={label}
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${bgClass} ${textClass}`}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden="true" />
+      <Icon className="h-3.5 w-3.5 shrink-0" stroke={1.9} aria-hidden="true" />
       {showLabel && <span>{label}</span>}
     </span>
   );
 }
 
-export function DietaryLegend({ keys, className }: { keys?: DietaryIconKey[], className?: string }) {
+export function DietaryLegend({
+  keys,
+  className,
+}: {
+  keys?: DietaryIconKey[];
+  className?: string;
+}) {
   const items = keys ?? (Object.keys(ICON_META) as DietaryIconKey[]);
 
   return (
     <div
       aria-label="Legende symbolen"
-      className={cn("flex flex-wrap items-center gap-2 rounded-2xl border border-forest/10 bg-white/80 px-4 py-3", className)}
+      className={cn(
+        "flex flex-wrap items-center gap-2 rounded-2xl border border-forest/10 bg-white/80 px-4 py-3",
+        className,
+      )}
     >
       <span className="mr-1 text-xs font-bold uppercase tracking-wider text-forest/65">
         Legende:

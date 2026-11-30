@@ -20,6 +20,7 @@ import {
 } from "@/constants/seo";
 import { BENNE_QUOTE } from "@/data/pasta-benne";
 import { buildMetadata, ROUTES } from "@/services/seo";
+import { getSyncedGoogleReviews } from "@/services/google-reviews";
 import { getSyncedBusinessInfo } from "@/services/unipage-sync";
 
 export const metadata: Metadata = buildMetadata(ROUTES[0]);
@@ -60,7 +61,10 @@ const HOW_IT_WORKS_STEPS = [
 ];
 
 export default async function HomePage() {
-  const info = await getSyncedBusinessInfo();
+  const [info, reviewsData] = await Promise.all([
+    getSyncedBusinessInfo(),
+    getSyncedGoogleReviews(),
+  ]);
 
   return (
     <>
@@ -298,7 +302,7 @@ export default async function HomePage() {
       </section>
 
       {/* Google Reviews & Score achterlaten */}
-      <GoogleReviewsSection />
+      <GoogleReviewsSection data={reviewsData} />
 
       {/* Praktische info & Openingsuren (gesynchroniseerd) */}
       <section className="border-t border-forest/10 bg-cream-deep/55 py-16 sm:py-20">
