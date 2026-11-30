@@ -74,7 +74,15 @@ export function Footer() {
                   className="flex items-start justify-between gap-4 border-b border-cream/10 pb-2"
                 >
                   <dt className="font-medium text-cream/90">{row.days}</dt>
-                  <dd className="text-right text-cream/75">{row.hours}</dd>
+                  <dd className="text-right text-cream/75">
+                    <span>{row.lunch}</span>
+                    {row.dinner && (
+                      <>
+                        <br />
+                        <span>{row.dinner}</span>
+                      </>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

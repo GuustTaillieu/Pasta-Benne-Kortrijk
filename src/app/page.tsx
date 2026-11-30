@@ -58,22 +58,33 @@ export default function HomePage() {
     <>
       <HeroShowcase />
 
-      {/* Donkere band tussen hero en menu */}
+      {/* Naadloos doorlopende band tussen hero en aanraders */}
       <div className="overflow-hidden border-y border-forest bg-forest py-3.5 text-cream">
-        <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              className="flex items-center gap-8 font-display text-lg font-bold uppercase tracking-wider"
+        <div className="animate-marquee flex w-max">
+          {[0, 1].map((track) => (
+            <div
+              key={track}
+              aria-hidden={track === 1}
+              className="flex shrink-0 items-center gap-8 pr-8 whitespace-nowrap"
             >
-              <span>{item}</span>
-              <span className="h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
-            </span>
+              {MARQUEE_ITEMS.map((item) => (
+                <span
+                  key={`${track}-${item}`}
+                  className="flex items-center gap-8 font-display text-lg font-bold uppercase tracking-wider"
+                >
+                  <span>{item}</span>
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-amber"
+                    aria-hidden="true"
+                  />
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
 
-      {/* Zo werkt 't + Sauzen proever */}
+      {/* Zo werkt 't + Aanraders van Benne */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl space-y-2.5">
@@ -84,8 +95,8 @@ export default function HomePage() {
               Jouw pastabox in 3 stappen
             </h2>
             <p className="text-base text-forest/75 sm:text-lg">
-              Geen ingewikkelde kaart: kies je basis, kies een verse saus en
-              werk af zoals jij het graag hebt.
+              Onze sauzen worden puur geserveerd en jij kiest zelf je pasta en
+              toppings. Inspiratie nodig? Bekijk Benne&apos;s aanraders hieronder.
             </p>
           </div>
 
@@ -117,7 +128,15 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="mt-8">
+        <div className="mt-12 space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest sm:text-3xl">
+              Aanraders van Benne
+            </h3>
+            <span className="hidden text-xs font-semibold uppercase tracking-wider text-forest/55 sm:inline">
+              Klik op een combo voor de details
+            </span>
+          </div>
           <SauceShowcase />
         </div>
       </section>
@@ -338,9 +357,14 @@ export default function HomePage() {
                     >
                       <dt className="font-bold text-forest">{row.days}</dt>
                       <dd className="text-sm font-semibold text-forest/80 sm:text-right">
-                        <span className={row.closed ? "text-terracotta" : ""}>
-                          {row.hours}
-                        </span>
+                        {row.dinner ? (
+                          <span>
+                            {row.lunch} <span className="mx-1.5 text-amber">·</span>{" "}
+                            {row.dinner}
+                          </span>
+                        ) : (
+                          <span className="text-terracotta">{row.lunch}</span>
+                        )}
                       </dd>
                     </div>
                   ))}

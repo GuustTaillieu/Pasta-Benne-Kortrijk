@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, CheckCircle2, Info } from "lucide-react";
+import { IconSpiral, IconWheat, IconWheatOff } from "@tabler/icons-react";
+import { ArrowUpRight } from "lucide-react";
 import { DietaryIconPill, DietaryLegend } from "@/components/DietaryIcons";
 import { JsonLdScript } from "@/components/JsonLdScript";
 import { ORDER_URL } from "@/constants/seo";
@@ -9,6 +10,7 @@ import {
   PASTA_BASES,
   SAUCES,
   TOPPINGS,
+  type PastaOption,
 } from "@/data/pasta-benne";
 import {
   buildBreadcrumbJsonLd,
@@ -17,6 +19,34 @@ import {
 } from "@/services/seo";
 
 export const metadata: Metadata = buildMetadata(ROUTES[1]);
+
+function PastaCardWatermark({ id }: { id: PastaOption["id"] }) {
+  if (id === "spirelli") {
+    return (
+      <IconSpiral
+        className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.06]"
+        stroke={1.4}
+        aria-hidden="true"
+      />
+    );
+  }
+  if (id === "volkoren") {
+    return (
+      <IconWheat
+        className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-amber/[0.18]"
+        stroke={1.4}
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <IconWheatOff
+      className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.06]"
+      stroke={1.4}
+      aria-hidden="true"
+    />
+  );
+}
 
 export default function MenuPage() {
   return (
@@ -56,56 +86,45 @@ export default function MenuPage() {
           </a>
         </div>
 
-        {/* Visuele proevertjes (echte foto's) + Iconen-legende */}
-        <div className="mt-8 space-y-6">
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
-              <Image
-                src="/images/pasta-boxes-overhead.jpg"
-                alt="Verschillende geopende pastaboxen van Pasta Benne met scampi, kaas en spek"
-                fill
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
-              <Image
-                src="/images/pasta-chicken-spread.jpg"
-                alt="Gekruide kipreepjes en verse pastabakjes bij Pasta Benne"
-                fill
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+        {/* Visuele proevertjes (echte foto's) */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
+            <Image
+              src="/images/pasta-boxes-overhead.jpg"
+              alt="Verschillende geopende pastaboxen van Pasta Benne met scampi, kaas en spek"
+              fill
+              sizes="(max-width: 640px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-forest/10 shadow-sm">
+            <Image
+              src="/images/pasta-chicken-spread.jpg"
+              alt="Gekruide kipreepjes en verse pastabakjes bij Pasta Benne"
+              fill
+              sizes="(max-width: 640px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
 
         {/* Stap 1: Pastasoorten */}
         <div className="mt-12">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
-              1. Kies je pasta
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-forest">
+            1. Kies je pasta
+          </h2>
 
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {PASTA_BASES.map((base) => (
               <div
                 key={base.id}
-                className="rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
+                className="relative overflow-hidden rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
-                    {base.name}
-                  </h3>
-                  <div className="flex gap-1">
-                    {base.icons.map((iconKey) => (
-                      <DietaryIconPill key={iconKey} iconKey={iconKey} />
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-forest/75">
+                <PastaCardWatermark id={base.id} />
+                <h3 className="relative font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
+                  {base.name}
+                </h3>
+                <p className="relative mt-2 pr-8 text-sm leading-relaxed text-forest/75">
                   {base.subtitle}
                 </p>
               </div>
@@ -125,28 +144,32 @@ export default function MenuPage() {
                 className="flex flex-col justify-between rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="h-4 w-4 rounded-full"
-                      style={{ backgroundColor: sauce.accentColor }}
-                      aria-hidden="true"
-                    />
-                    <div className="flex gap-1.5">
-                      {sauce.icons.map((iconKey) => (
-                        <DietaryIconPill key={iconKey} iconKey={iconKey} />
-                      ))}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      {sauce.icons.length === 0 && (
+                        <span
+                          className="h-3.5 w-3.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: sauce.accentColor }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
+                        {sauce.name}
+                      </h3>
                     </div>
+
+                    {sauce.icons.length > 0 && (
+                      <div className="flex shrink-0 gap-1.5">
+                        {sauce.icons.map((iconKey) => (
+                          <DietaryIconPill key={iconKey} iconKey={iconKey} />
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
-                    {sauce.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-forest/75">
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-forest/75">
                     {sauce.description}
                   </p>
-                </div>
-
-                <div className="mt-4 border-t border-forest/10 pt-3 text-xs font-semibold text-forest/65">
-                  Tip: lekker met {sauce.pairingTip.toLowerCase()}
                 </div>
               </div>
             ))}
@@ -167,11 +190,16 @@ export default function MenuPage() {
               {TOPPINGS.map((topping) => (
                 <li
                   key={topping.name}
-                  className="flex items-center justify-between rounded-2xl bg-white/90 px-4 py-3 text-sm font-bold text-forest"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-forest/8 bg-white/95 px-4 py-3.5 shadow-[0_2px_8px_-4px_rgba(30,43,37,0.08)]"
                 >
-                  <span className="flex items-center gap-2">
-                    {topping.name}
-                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-forest">
+                      {topping.name}
+                    </p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-forest/50">
+                      {topping.category}
+                    </p>
+                  </div>
                   <DietaryIconPill iconKey={topping.icon} />
                 </li>
               ))}
@@ -191,7 +219,7 @@ export default function MenuPage() {
                 {EXTRAS.map((extra) => (
                   <li key={extra} className="flex items-center gap-2.5">
                     <span
-                      className="h-2 w-2 rounded-full bg-amber"
+                      className="h-2 w-2 shrink-0 rounded-full bg-amber"
                       aria-hidden="true"
                     />
                     <span>{extra}</span>
@@ -200,12 +228,8 @@ export default function MenuPage() {
               </ul>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-cream/15 bg-forest-soft p-4">
-              <p className="flex items-start gap-2 text-xs leading-relaxed text-cream/80">
-                <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber"
-                  aria-hidden="true"
-                />
+            <div className="mt-8 space-y-3">
+              <p className="text-xs leading-relaxed text-cream/70">
                 Voor actuele prijzen, dagverse specials en allergeneninformatie
                 kan je meteen doorklikken naar onze bestelpagina.
               </p>
@@ -213,7 +237,7 @@ export default function MenuPage() {
                 href={ORDER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-5 py-3 text-sm font-extrabold text-forest transition-colors hover:bg-amber-hover"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 text-sm font-extrabold text-forest transition-colors hover:bg-amber-hover"
               >
                 Bekijk actuele prijzen &amp; bestel
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -222,7 +246,10 @@ export default function MenuPage() {
           </div>
         </div>
 
-        <DietaryLegend className="mt-4" />
+        <DietaryLegend
+          keys={["favorite", "spicy", "meat", "fish", "veggie"]}
+          className="mt-6"
+        />
       </section>
     </>
   );

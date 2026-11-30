@@ -65,7 +65,7 @@ function computeStatus(): OpenStatus {
     if (upcomingToday) {
       return {
         isOpen: false,
-        label: `Opent vandaag om ${upcomingToday.start}`,
+        label: `Opent straks om ${upcomingToday.start}`,
       };
     }
   }
@@ -77,14 +77,14 @@ function computeStatus(): OpenStatus {
       const dayLabel = offset === 1 ? "morgen" : nextDay.label.toLowerCase();
       return {
         isOpen: false,
-        label: `Gesloten · ${dayLabel} open vanaf ${nextDay.slots[0].start}`,
+        label: `Gesloten · ${dayLabel} open om ${nextDay.slots[0].start}`,
       };
     }
   }
 
   return {
     isOpen: false,
-    label: "Ma tot vr open vanaf 11:30",
+    label: "Ma tot vr · 11:30 - 13:30 & 17:30+",
   };
 }
 
@@ -99,7 +99,7 @@ function getSnapshot(): string {
 }
 
 function getServerSnapshot(): string {
-  return "ssr|Ma tot vr open vanaf 11:30";
+  return "ssr|Ma tot vr · 11:30 - 13:30 & 17:30+";
 }
 
 export function OpenStatusBadge({
@@ -117,7 +117,7 @@ export function OpenStatusBadge({
 
   const dotClass =
     state === "open"
-      ? "bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.22)]"
+      ? "bg-emerald-500"
       : state === "closed"
         ? "bg-terracotta"
         : "bg-amber";
@@ -126,8 +126,11 @@ export function OpenStatusBadge({
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide ${baseClasses}`}
     >
-      <span className={`h-2 w-2 rounded-full ${dotClass}`} aria-hidden="true" />
-      {label}
+      <span
+        className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
+        aria-hidden="true"
+      />
+      <span>{label}</span>
     </span>
   );
 }

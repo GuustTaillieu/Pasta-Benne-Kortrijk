@@ -1,5 +1,4 @@
 import {
-  IconAward,
   IconFish,
   IconFlame,
   IconLeaf,
