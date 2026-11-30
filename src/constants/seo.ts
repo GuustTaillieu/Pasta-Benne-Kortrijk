@@ -29,7 +29,10 @@ export const ORDER_URL = "https://pasta-benn.unipage.eu/";
 export const FACEBOOK_URL =
   "https://www.facebook.com/p/Pasta-Benne-61583971092594/";
 export const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Pasta+Benne+Kortrijk";
+  "https://www.google.com/maps/search/?api=1&query=Pasta+Benne+Burgemeester+Danneelstraat+63+8500+Kortrijk";
+// Tip: zodra Benne zijn korte "Vraag om reviews"-link uit Google Bedrijfsprofiel kopieert
+// (bv. https://g.page/r/.../review), kan je die hier invullen zodat klanten meteen het reviewvenster zien.
+export const GOOGLE_REVIEW_URL = MAPS_URL;
 
 export const BUSINESS_PHONE = "0468 16 48 16";
 export const BUSINESS_PHONE_E164 = "+32468164816";

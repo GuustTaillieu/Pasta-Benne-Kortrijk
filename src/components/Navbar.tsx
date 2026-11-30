@@ -8,6 +8,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ORDER_URL } from "@/constants/seo";
 import type { DaySchedule } from "@/data/pasta-benne";
 import { OpenStatusBadge } from "./OpenStatusBadge";
+import cn from "@/services/cn";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -28,9 +29,8 @@ export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        {/* Logo + hangend Italiaans bordje op desktop */}
+    <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/92 backdrop-blur-md print:hidden">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="relative flex items-center">
           <Link
             href="/"
@@ -55,17 +55,32 @@ export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
             </span>
           </Link>
 
-          {/* Hangt op desktop rechtstreeks aan het logo; schuift weg bij scrollen */}
+          {/* Desktop: hangend bordje rechtsstreeks onder het logo */}
           <div
-            className={`pointer-events-none absolute left-1 top-full z-40 hidden -mt-1 origin-top transition-all duration-300 lg:block ${
+            className={cn('pointer-events-none absolute left-1 top-full z-40 -mt-1 hidden origin-top transition-all duration-300 lg:block',
               scrolled
                 ? "-translate-y-2 scale-95 opacity-0"
-                : "translate-y-0 scale-100 opacity-100"
-            }`}
+                : "translate-y-0 scale-100 opacity-100",
+              pathname !== "/" && "hidden!"
+            )}
           >
             <div className="pointer-events-auto">
-              <OpenStatusBadge variant="sign" schedule={schedule} />
+              <OpenStatusBadge schedule={schedule} />
             </div>
+          </div>
+        </div>
+
+        {/* Mobiel & tablet: zelfde Italiaanse deurbordje centraal onder de navigatiebalk */}
+        <div
+          className={cn('pointer-events-none absolute left-1/2 top-full z-40 -mt-1 -translate-x-1/2 origin-top scale-[0.82] transition-all duration-300 lg:hidden',
+            scrolled || open
+              ? "-translate-y-2 opacity-0"
+              : "translate-y-0 opacity-100",
+            pathname !== "/" && "hidden!"
+          )}
+        >
+          <div className="pointer-events-auto">
+            <OpenStatusBadge schedule={schedule} />
           </div>
         </div>
 
@@ -79,11 +94,10 @@ export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-forest text-cream"
-                    : "text-forest/80 hover:bg-forest/8 hover:text-forest"
-                }`}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active
+                  ? "bg-forest text-cream"
+                  : "text-forest/80 hover:bg-forest/8 hover:text-forest"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -116,9 +130,6 @@ export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
 
       {open && (
         <div className="border-t border-forest/10 bg-cream px-4 py-4 md:hidden">
-          <div className="mb-3">
-            <OpenStatusBadge variant="pill" schedule={schedule} />
-          </div>
           <nav
             aria-label="Mobiele navigatie"
             className="flex flex-col gap-1.5"
@@ -130,11 +141,10 @@ export function Navbar({ schedule }: { schedule?: DaySchedule[] }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-4 py-2.5 text-base font-semibold ${
-                    active
-                      ? "bg-forest text-cream"
-                      : "text-forest hover:bg-forest/8"
-                  }`}
+                  className={`rounded-xl px-4 py-2.5 text-base font-semibold ${active
+                    ? "bg-forest text-cream"
+                    : "text-forest hover:bg-forest/8"
+                    }`}
                 >
                   {link.label}
                 </Link>

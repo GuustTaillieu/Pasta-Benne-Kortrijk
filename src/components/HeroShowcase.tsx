@@ -2,17 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Utensils } from "lucide-react";
 import { ORDER_URL } from "@/constants/seo";
-import type { DaySchedule } from "@/data/pasta-benne";
-import { OpenStatusBadge } from "./OpenStatusBadge";
-import { SpirelliSvg } from "./SpirelliSvg";
 
 /**
  * HeroShowcase (Versie 1: ruime hero met zwevende pastabox en inkt-illustraties).
- * Op desktop hangt het Italiaanse Open-bordje aan het logo in de navigatie.
+ * Het Italiaanse Open-bordje hangt aan de navigatie (op desktop onder het logo,
+ * op mobiel centraal onder de balk).
  */
-export function HeroShowcase({ schedule }: { schedule?: DaySchedule[] }) {
+export function HeroShowcase() {
   return (
-    <section className="relative overflow-hidden bg-cream pt-10 pb-16 sm:pt-14 sm:pb-20 lg:flex lg:min-h-[calc(80vh-4.75rem)] lg:items-center lg:py-20">
+    <section className="relative overflow-hidden bg-cream pt-32 pb-16 sm:pt-24 sm:pb-20 lg:flex lg:min-h-[calc(80vh-4.75rem)] lg:items-center lg:py-20">
       {/* Subtiele handgetekende inkt-illustraties in de achtergrond */}
       <div
         aria-hidden="true"
@@ -46,21 +44,22 @@ export function HeroShowcase({ schedule }: { schedule?: DaySchedule[] }) {
           height={294}
           className="hidden md:block absolute right-12 bottom-10 h-28 w-28 -rotate-12 opacity-[0.08]"
         />
-        <SpirelliSvg className="hidden lg:block absolute left-[45%] bottom-10 h-14 w-32 -rotate-6 text-forest/[0.06]" />
+        <Image
+          src="/images/sketches/spirelli-ink.png"
+          alt=""
+          width={620}
+          height={576}
+          className="hidden lg:block absolute left-[45%] bottom-8 h-28 w-32 -rotate-12 opacity-[0.06]"
+        />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Linkerkolom: Typografie & CTA */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Compacte pill enkel op mobiel/tablet; desktop heeft het hangend bordje aan het logo */}
-            <div className="lg:hidden">
-              <OpenStatusBadge variant="pill" schedule={schedule} />
-            </div>
-
             <div className="space-y-2.5">
               <p className="font-hand text-2xl font-bold text-terracotta sm:text-3xl">
-                Pastabar van Benne · Kortrijk
+                Pasta Benne
               </p>
               <h1 className="font-display text-[2.75rem] font-extrabold uppercase leading-[0.94] tracking-tight text-forest sm:text-6xl lg:text-[4.3rem]">
                 <span className="block">Verse pasta,</span>

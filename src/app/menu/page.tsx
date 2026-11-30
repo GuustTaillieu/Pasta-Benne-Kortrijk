@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IconWheatOff } from "@tabler/icons-react";
 import { ArrowUpRight } from "lucide-react";
 import { DietaryIconPill, DietaryLegend } from "@/components/DietaryIcons";
 import { JsonLdScript } from "@/components/JsonLdScript";
-import { SpirelliSvg } from "@/components/SpirelliSvg";
 import { ORDER_URL } from "@/constants/seo";
 import {
   EXTRAS,
@@ -22,22 +20,43 @@ import {
 
 export const metadata: Metadata = buildMetadata(ROUTES[1]);
 
+const PASTA_SKETCH: Record<
+  PastaOption["id"],
+  { src: string; width: number; height: number; className: string }
+> = {
+  spirelli: {
+    src: "/images/sketches/spirelli-classic.png",
+    width: 620,
+    height: 576,
+    className:
+      "pointer-events-none absolute -bottom-3 -right-2 h-24 w-28 -rotate-6 object-contain opacity-35 select-none",
+  },
+  volkoren: {
+    src: "/images/sketches/spirelli-volkoren.png",
+    width: 620,
+    height: 576,
+    className:
+      "pointer-events-none absolute -bottom-3 -right-2 h-24 w-28 -rotate-6 object-contain opacity-35 select-none",
+  },
+  glutenvrij: {
+    src: "/images/sketches/glutenfree-wheat.png",
+    width: 505,
+    height: 612,
+    className:
+      "pointer-events-none absolute -bottom-2 -right-2 h-24 w-20 object-contain opacity-[0.16] select-none",
+  },
+};
+
 function PastaCardWatermark({ id }: { id: PastaOption["id"] }) {
-  if (id === "spirelli") {
-    return (
-      <SpirelliSvg className="pointer-events-none absolute -bottom-2 -right-3 h-16 w-36 -rotate-12 text-amber/35" />
-    );
-  }
-  if (id === "volkoren") {
-    return (
-      <SpirelliSvg className="pointer-events-none absolute -bottom-2 -right-3 h-16 w-36 -rotate-12 text-[#7A4B2A]/28" />
-    );
-  }
+  const sketch = PASTA_SKETCH[id];
   return (
-    <IconWheatOff
-      className="pointer-events-none absolute -bottom-3 -right-3 h-24 w-24 text-forest/[0.08]"
-      stroke={1.4}
+    <Image
+      src={sketch.src}
+      alt=""
+      width={sketch.width}
+      height={sketch.height}
       aria-hidden="true"
+      className={sketch.className}
     />
   );
 }
@@ -102,7 +121,7 @@ export default function MenuPage() {
         ])}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-12 pt-32 sm:px-6 sm:py-20">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-forest/12 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
@@ -162,13 +181,13 @@ export default function MenuPage() {
             {PASTA_BASES.map((base) => (
               <div
                 key={base.id}
-                className="relative overflow-hidden rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
+                className="relative min-h-[150px] overflow-hidden rounded-3xl border border-forest/12 bg-white p-6 shadow-sm"
               >
                 <PastaCardWatermark id={base.id} />
                 <h3 className="relative font-display text-2xl font-extrabold uppercase tracking-tight text-forest">
                   {base.name}
                 </h3>
-                <p className="relative mt-2 pr-12 text-sm leading-relaxed text-forest/75">
+                <p className="relative mt-2 pr-16 text-sm leading-relaxed text-forest/75">
                   {base.subtitle}
                 </p>
               </div>

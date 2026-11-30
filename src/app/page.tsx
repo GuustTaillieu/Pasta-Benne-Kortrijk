@@ -9,6 +9,7 @@ import {
   Phone,
   Quote,
 } from "lucide-react";
+import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { SauceShowcase } from "@/components/SauceShowcase";
 import {
@@ -63,7 +64,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroShowcase schedule={info.schedule} />
+      <HeroShowcase />
 
       {/* Naadloos doorlopende band zonder gaten op brede schermen */}
       <div className="overflow-hidden border-y border-forest bg-forest py-3.5 text-cream">
@@ -110,7 +111,7 @@ export default async function HomePage() {
 
           <Link
             href="/menu"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-3 text-sm font-bold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream"
+            className="inline-flex shrink-0 items-center justify-center w-max gap-2 rounded-full border border-forest/20 bg-white px-5 py-3 text-sm font-bold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream"
           >
             Volledige menukaart
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -121,11 +122,10 @@ export default async function HomePage() {
           {HOW_IT_WORKS_STEPS.map((item) => (
             <div
               key={item.step}
-              className={`rounded-3xl border p-6 ${
-                item.optional
-                  ? "border-dashed border-forest/25 bg-cream-deep/45"
-                  : "border-forest/10 bg-cream-deep/65"
-              }`}
+              className={`rounded-3xl border p-6 ${item.optional
+                ? "border-dashed border-forest/25 bg-cream-deep/45"
+                : "border-forest/10 bg-cream-deep/65"
+                }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-display text-sm font-extrabold uppercase tracking-widest text-terracotta">
@@ -232,7 +232,7 @@ export default async function HomePage() {
       </section>
 
       {/* Sfeer & Afterwork sectie */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-sm">
             <div className="relative aspect-[16/11] w-full">
@@ -296,6 +296,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Google Reviews & Score achterlaten */}
+      <GoogleReviewsSection />
 
       {/* Praktische info & Openingsuren (gesynchroniseerd) */}
       <section className="border-t border-forest/10 bg-cream-deep/55 py-16 sm:py-20">
@@ -370,7 +373,8 @@ export default async function HomePage() {
                       <dd className="text-sm font-semibold text-forest/80 sm:text-right">
                         {row.dinner ? (
                           <span>
-                            {row.lunch} <span className="mx-1.5 text-amber">·</span>{" "}
+                            {row.lunch}{" "}
+                            <span className="mx-1.5 text-amber">·</span>{" "}
                             {row.dinner}
                           </span>
                         ) : (

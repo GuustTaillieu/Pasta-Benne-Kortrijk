@@ -88,8 +88,8 @@ function computeStatus(schedule: DaySchedule[]): OpenStatus {
 
   return {
     isOpen: false,
-    headline: "Openingsuren",
-    subline: "Ma tot vr vanaf 11:30",
+    headline: "Open",
+    subline: "Ma tot vr 11:30",
   };
 }
 
@@ -99,10 +99,8 @@ function subscribe(onStoreChange: () => void) {
 }
 
 export function OpenStatusBadge({
-  variant = "sign",
   schedule = OPENING_SCHEDULE,
 }: {
-  variant?: "sign" | "pill";
   schedule?: DaySchedule[];
 }) {
   const raw = useSyncExternalStore(
@@ -111,38 +109,19 @@ export function OpenStatusBadge({
       const s = computeStatus(schedule);
       return `${s.isOpen ? "open" : "closed"}|${s.headline}|${s.subline}`;
     },
-    () => "ssr|Aperto|Ma tot vr vanaf 11:30",
+    () => "pending||",
   );
 
   const [state, headline, subline] = raw.split("|");
-
-  if (variant === "pill") {
-    const dotClass =
-      state === "open"
-        ? "bg-emerald-500"
-        : state === "closed"
-          ? "bg-terracotta"
-          : "bg-amber";
-
-    return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-forest">
-        <span
-          className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
-          aria-hidden="true"
-        />
-        <span>
-          {headline} · {subline}
-        </span>
-      </span>
-    );
-  }
-
+  const isReady = state !== "pending";
   const isOpen = state === "open";
 
   return (
     <div
-      className="relative inline-flex flex-col items-center select-none"
-      aria-label={`${headline}: ${subline}`}
+      className={`relative inline-flex flex-col items-center select-none transition-opacity duration-200 ${
+        isReady ? "opacity-100" : "opacity-0"
+      }`}
+      aria-label={isReady ? `${headline}: ${subline}` : "Openingsuren"}
     >
       {/* Ophangpunt & koordje van het Italiaans deurbordje */}
       <span
@@ -165,7 +144,6 @@ export function OpenStatusBadge({
 
       {/* Het Italiaanse bordje */}
       <div className="-mt-1 rotate-[2.5deg] rounded-2xl border-2 border-forest bg-cream px-4 py-2.5 text-center shadow-[0_12px_24px_-10px_rgba(30,43,37,0.35)]">
-        {/* Subtiele Italiaanse driekleur-streep bovenaan */}
         <div
           className="mx-auto mb-1.5 flex h-1 w-12 overflow-hidden rounded-full"
           aria-hidden="true"
@@ -180,10 +158,10 @@ export function OpenStatusBadge({
             isOpen ? "text-emerald-800" : "text-terracotta"
           }`}
         >
-          {headline}
+          {headline || "Open"}
         </p>
-        <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-forest/75">
-          {subline}
+        <p className="mt-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-wider text-forest/75">
+          {subline || "Kortrijk"}
         </p>
       </div>
     </div>

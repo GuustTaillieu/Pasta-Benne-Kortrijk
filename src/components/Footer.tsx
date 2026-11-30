@@ -13,7 +13,7 @@ export async function Footer() {
   const info = await getSyncedBusinessInfo();
 
   return (
-    <footer className="bg-forest text-cream">
+    <footer className="bg-forest text-cream print:hidden">
       <div className="checkered-strip" aria-hidden="true" />
 
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
