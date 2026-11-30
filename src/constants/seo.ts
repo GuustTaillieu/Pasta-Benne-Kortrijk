@@ -2,6 +2,9 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://pastabenne.be";
 
+export const IS_PREVIEW_DEPLOYMENT =
+  process.env.NEXT_PUBLIC_IS_PREVIEW === "true";
+
 export const SITE_NAME = "Pasta Benne";
 export const SITE_LOCALE = "nl_BE";
 export const SITE_LANGUAGE = "nl-BE";

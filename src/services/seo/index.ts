@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  IS_PREVIEW_DEPLOYMENT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
   OG_IMAGE_WIDTH,
@@ -86,11 +87,11 @@ export const baseMetadata: Metadata = {
     images: [OG_IMAGE_PATH],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !IS_PREVIEW_DEPLOYMENT,
+    follow: !IS_PREVIEW_DEPLOYMENT,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !IS_PREVIEW_DEPLOYMENT,
+      follow: !IS_PREVIEW_DEPLOYMENT,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
